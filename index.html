@@ -47,6 +47,13 @@ main{max-width:1100px;margin:0 auto;padding:16px 12px 40px}
 .sheet .ing{white-space:pre-wrap;word-break:break-word;background:#fdf6f8;border-radius:12px;padding:10px;font-size:14px;line-height:1.7}
 .close{float:inline-end;background:#fdf0f4;border:0;border-radius:999px;width:36px;height:36px;font-size:18px;cursor:pointer}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 30px;line-height:1.7}
+.scanbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:linear-gradient(135deg,var(--pink),var(--pink-dark));color:#fff;border:0;border-radius:16px;padding:16px;font-size:18px;font-weight:700;cursor:pointer;margin-bottom:12px;box-shadow:0 4px 14px rgba(199,62,109,.35)}
+.scanbtn svg{flex:none}
+.scanwrap{position:relative;background:#000;border-radius:16px;overflow:hidden;aspect-ratio:3/4;max-height:62vh;margin:0 auto;width:100%}
+.scanwrap video{width:100%;height:100%;object-fit:cover;display:block}
+.scanframe{position:absolute;inset:32% 8%;border:3px solid #fff;border-radius:14px;box-shadow:0 0 0 999px rgba(0,0,0,.35);pointer-events:none}
+.scanstatus{text-align:center;font-size:15px;line-height:1.7;margin:14px 4px 4px}
+.scanclose{display:block;margin:14px auto 2px;background:var(--pink);color:#fff;border:0;border-radius:14px;padding:12px 36px;font-size:16px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -64,6 +71,10 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 30px;l
     <input id="q" type="search" placeholder="ابحث بالاسم أو أدخل رقم الباركود">
     <button id="go">بحث</button>
   </div>
+  <button class="scanbtn" id="scanBtn">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M11 8v8M15 8v8M18 8v8"/></svg>
+    <span id="scanBtnText">امسح الباركود بالكاميرا</span>
+  </button>
   <div class="filters">
     <select id="fVerdict"></select>
     <select id="fCategory"></select>
@@ -82,24 +93,36 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 30px;l
   <div class="sheet" id="sheet"></div>
 </div>
 
+<div class="modal" id="scanModal">
+  <div class="sheet">
+    <h2 id="scanTitle" style="margin-top:0">مسح الباركود</h2>
+    <div class="scanwrap">
+      <video id="scanVideo" playsinline muted autoplay></video>
+      <div class="scanframe"></div>
+    </div>
+    <div class="scanstatus" id="scanStatus"></div>
+    <button class="scanclose" id="scanClose">إغلاق</button>
+  </div>
+</div>
+
 <script>
 const I18N={
  ar:{dir:'rtl',title:'حلال هوكايدو',subtitle:'تحقق من المنتجات في متاجر هوكايدو قبل الشراء',search:'ابحث بالاسم أو أدخل رقم الباركود',go:'بحث',
    allVerdicts:'كل الأحكام',allCategories:'كل التصنيفات',allStores:'كل المتاجر',allBrands:'كل الماركات',allCountries:'كل الدول',
    halal:'حلال',haram:'غير حلال',doubtful:'مشتبه فيه',results:n=>`النتائج: ${n} منتج`,more:'عرض المزيد',
-   empty:'لا توجد نتائج مطابقة. جرّب كلمة أخرى أو امسح التصفية.',notFound:'هذا الباركود غير مسجل بعد في قاعدة البيانات.',
+   empty:'لا توجد نتائج مطابقة. جرّب كلمة أخرى أو امسح التصفية.',notFound:'هذا الباركود غير مسجل بعد في قاعدة البيانات.',scan:'امسح الباركود بالكاميرا',scanTitle:'مسح الباركود',scanHint:'وجّه الكاميرا نحو الباركود حتى يظهر الحكم.',scanStarting:'جارٍ تشغيل الكاميرا…',scanDenied:'لم يتم السماح باستخدام الكاميرا. اسمح بالكاميرا من إعدادات المتصفح، أو أدخل رقم الباركود يدويًا.',scanError:'تعذّر تشغيل الكاميرا على هذا الجهاز. يمكنك إدخال رقم الباركود يدويًا.',close:'إغلاق',
    noImg:'لا توجد صورة',brand:'الماركة',category:'التصنيف',store:'المتجر',country:'الدولة',barcode:'الباركود',reason:'سبب الحكم',ingredients:'المكونات',
    footer:'قاعدة بيانات مجتمعية للمسلمين في هوكايدو. الأحكام مبنية على مراجعة المكونات المعلنة، وقد تتغير تركيبة المنتجات؛ تحقق دائمًا من عبوة المنتج قبل الشراء.'},
  en:{dir:'ltr',title:'Halal Hokkaido',subtitle:'Check products in Hokkaido stores before you buy',search:'Search by name or enter a barcode number',go:'Search',
    allVerdicts:'All verdicts',allCategories:'All categories',allStores:'All stores',allBrands:'All brands',allCountries:'All countries',
    halal:'Halal',haram:'Not halal',doubtful:'Doubtful',results:n=>`Results: ${n} products`,more:'Show more',
-   empty:'No matching results. Try another word or clear the filters.',notFound:'This barcode is not registered yet.',
+   empty:'No matching results. Try another word or clear the filters.',notFound:'This barcode is not registered yet.',scan:'Scan barcode with camera',scanTitle:'Scan barcode',scanHint:'Point the camera at the barcode until the verdict appears.',scanStarting:'Starting camera…',scanDenied:'Camera access was not allowed. Allow the camera in your browser settings, or enter the barcode number manually.',scanError:'The camera could not be started on this device. You can enter the barcode number manually.',close:'Close',
    noImg:'No photo',brand:'Brand',category:'Category',store:'Store',country:'Country',barcode:'Barcode',reason:'Reason',ingredients:'Ingredients',
    footer:'A community database for Muslims in Hokkaido. Verdicts are based on declared ingredients; recipes can change, so always check the pack before buying.'},
  ja:{dir:'ltr',title:'ハラール北海道',subtitle:'北海道のお店で買う前に商品を確認できます',search:'商品名で検索、またはバーコード番号を入力',go:'検索',
    allVerdicts:'すべての判定',allCategories:'すべての分類',allStores:'すべての店舗',allBrands:'すべてのブランド',allCountries:'すべての国',
    halal:'ハラール',haram:'ハラールではない',doubtful:'疑わしい',results:n=>`結果：${n}件`,more:'もっと見る',
-   empty:'該当する商品がありません。別の言葉で検索するか、絞り込みを解除してください。',notFound:'このバーコードはまだ登録されていません。',
+   empty:'該当する商品がありません。別の言葉で検索するか、絞り込みを解除してください。',notFound:'このバーコードはまだ登録されていません。',scan:'カメラでバーコードを読み取る',scanTitle:'バーコード読み取り',scanHint:'判定が表示されるまで、カメラをバーコードに向けてください。',scanStarting:'カメラを起動しています…',scanDenied:'カメラの使用が許可されていません。ブラウザの設定でカメラを許可するか、バーコード番号を手入力してください。',scanError:'この端末ではカメラを起動できませんでした。バーコード番号を手入力できます。',close:'閉じる',
    noImg:'写真なし',brand:'ブランド',category:'分類',store:'店舗',country:'国',barcode:'バーコード',reason:'判定理由',ingredients:'原材料',
    footer:'北海道のムスリムのためのコミュニティデータベースです。判定は表示原材料に基づきます。配合が変わる場合があるため、購入前に必ずパッケージをご確認ください。'}
 };
@@ -140,6 +163,7 @@ function applyLang(){
   document.documentElement.lang=lang;document.documentElement.dir=t().dir;
   $('title').textContent=t().title;$('subtitle').textContent=t().subtitle;
   $('q').placeholder=t().search;$('go').textContent=t().go;$('more').textContent=t().more;$('footer').textContent=t().footer;
+  $('scanBtnText').textContent=t().scan;$('scanTitle').textContent=t().scanTitle;$('scanClose').textContent=t().close;
   document.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
   localStorage.setItem('hh-lang',lang);
   setupFilters();render();
@@ -200,6 +224,118 @@ $('q').oninput=doSearch;
 $('go').onclick=doSearch;
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch()});
 $('more').onclick=()=>{shown+=60;render();};
+/* ---- Barcode camera scanning (native BarcodeDetector on Android/Chrome, ZXing fallback for iPhone Safari) ---- */
+let scanning=false,scanStream=null,scanReader=null,scanTimer=null,zxingPromise=null;
+function loadZXing(){
+  if(window.ZXing)return Promise.resolve();
+  if(zxingPromise)return zxingPromise;
+  zxingPromise=new Promise((resolve,reject)=>{
+    const sc=document.createElement('script');
+    sc.src='https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';
+    sc.onload=()=>window.ZXing?resolve():reject(new Error('zxing'));
+    sc.onerror=()=>{zxingPromise=null;reject(new Error('zxing'));};
+    document.head.appendChild(sc);
+  });
+  return zxingPromise;
+}
+function stopScan(){
+  scanning=false;
+  if(scanTimer){clearTimeout(scanTimer);scanTimer=null;}
+  if(scanReader){try{scanReader.reset();}catch(e){}scanReader=null;}
+  const v=$('scanVideo');
+  if(v.srcObject){v.srcObject.getTracks().forEach(tr=>tr.stop());v.srcObject=null;}
+  if(scanStream){scanStream.getTracks().forEach(tr=>tr.stop());scanStream=null;}
+}
+function closeScan(){stopScan();$('scanModal').classList.remove('open');}
+function lookupBarcode(code){
+  code=String(code||'').replace(/\D/g,'');
+  if(!code)return;
+  const candidates=[code];
+  if(code.length===12)candidates.push('0'+code);
+  if(code.length===13&&code[0]==='0')candidates.push(code.slice(1));
+  const p=products.find(x=>candidates.includes(String(x.barcode)));
+  $('q').value=code;
+  ['fVerdict','fCategory','fStore','fBrand','fCountry'].forEach(id=>$(id).value='');
+  if(p){
+    filtered=[p];shown=60;render();openDetail(p);
+  }else{
+    filtered=[];shown=60;render();
+    $('empty').textContent=t().notFound+' ('+code+')';
+    $('empty').style.display='block';
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+}
+function onScanResult(code){
+  if(!scanning)return;
+  const digits=String(code||'').replace(/\D/g,'');
+  if(digits.length<8)return;
+  closeScan();
+  if(navigator.vibrate)navigator.vibrate(120);
+  lookupBarcode(digits);
+}
+async function startNativeScan(video){
+  const wanted=['ean_13','ean_8','upc_a','upc_e','code_128'];
+  let formats=wanted;
+  try{
+    const supported=await BarcodeDetector.getSupportedFormats();
+    formats=wanted.filter(f=>supported.includes(f));
+  }catch(e){}
+  if(!formats.length)throw new Error('no formats');
+  const detector=new BarcodeDetector({formats});
+  scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});
+  video.srcObject=scanStream;
+  await video.play();
+  const tick=async()=>{
+    if(!scanning)return;
+    try{
+      const codes=await detector.detect(video);
+      if(codes&&codes.length){onScanResult(codes[0].rawValue);return;}
+    }catch(e){}
+    if(scanning)scanTimer=setTimeout(tick,120);
+  };
+  tick();
+}
+async function startZXingScan(video){
+  await loadZXing();
+  const hints=new Map();
+  hints.set(ZXing.DecodeHintType.POSSIBLE_FORMATS,[ZXing.BarcodeFormat.EAN_13,ZXing.BarcodeFormat.EAN_8,ZXing.BarcodeFormat.UPC_A,ZXing.BarcodeFormat.UPC_E,ZXing.BarcodeFormat.CODE_128]);
+  hints.set(ZXing.DecodeHintType.TRY_HARDER,true);
+  scanReader=new ZXing.BrowserMultiFormatReader(hints,150);
+  await scanReader.decodeFromConstraints(
+    {video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false},
+    video,
+    (result)=>{if(result)onScanResult(result.getText());}
+  );
+}
+async function startScan(){
+  $('scanModal').classList.add('open');
+  $('scanStatus').textContent=t().scanStarting;
+  scanning=true;
+  const video=$('scanVideo');
+  try{
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error('unsupported');
+    if('BarcodeDetector' in window){
+      try{await startNativeScan(video);}
+      catch(e){
+        if(e&&(e.name==='NotAllowedError'||e.name==='NotFoundError'))throw e;
+        stopScan();scanning=true;
+        await startZXingScan(video);
+      }
+    }else{
+      await startZXingScan(video);
+    }
+    if(scanning)$('scanStatus').textContent=t().scanHint;
+  }catch(e){
+    const denied=e&&(e.name==='NotAllowedError'||e.name==='SecurityError');
+    stopScan();
+    $('scanStatus').textContent=denied?t().scanDenied:t().scanError;
+  }
+}
+$('scanBtn').onclick=startScan;
+$('scanClose').onclick=closeScan;
+$('scanModal').onclick=e=>{if(e.target.id==='scanModal')closeScan();};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&scanning)closeScan();});
+
 fetch('products.json').then(r=>r.json()).then(data=>{products=data;filtered=data;applyLang();})
  .catch(()=>{$('empty').textContent='تعذر تحميل البيانات';$('empty').style.display='block';});
 </script>
