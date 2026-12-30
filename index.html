@@ -25,7 +25,18 @@ main{max-width:1100px;margin:0 auto;padding:16px 12px 40px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 @media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:1000px){.grid{grid-template-columns:repeat(4,1fr)}}
-.card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
+.card{position:relative;background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
+.heroMap{display:block;width:min(300px,72vw);margin:0 auto 10px;border-radius:20px;background:#fff;box-shadow:0 6px 22px rgba(120,20,60,.28)}
+.favbar{display:flex;gap:8px;margin-bottom:12px}
+.favbar button{flex:1;padding:12px;border:2px solid var(--border);border-radius:14px;background:#fff;color:var(--pink-dark);font-size:16px;font-weight:700;cursor:pointer}
+.favbar button.active{background:var(--pink);border-color:var(--pink);color:#fff}
+.favbtn{position:absolute;top:8px;inset-inline-end:8px;z-index:2;width:42px;height:42px;border:0;border-radius:999px;background:rgba(255,255,255,.94);color:var(--pink-dark);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 10px rgba(120,20,60,.25);padding:0}
+.favbtn svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.favbtn.active{background:var(--pink);color:#fff}
+.favbtn.active svg{fill:currentColor}
+.sheet .favbtn{position:static;width:auto;height:auto;border-radius:999px;padding:9px 18px;gap:8px;font-size:15px;font-weight:700;border:2px solid var(--border);box-shadow:none}
+.sheet .favbtn svg{width:20px;height:20px}
+.detailTop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
 .card .img{aspect-ratio:1/1;background:#fdf0f4;display:flex;align-items:center;justify-content:center}
 .card .img img{width:100%;height:100%;object-fit:contain}
 .card .noimg{color:var(--muted);font-size:13px;padding:10px;text-align:center}
@@ -58,6 +69,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 30px;l
 </head>
 <body>
 <header>
+  <img class="heroMap" id="heroMap" src="hokkaido-sakura.jpg" alt="خريطة هوكايدو الزهرية بأزهار الساكورا">
   <h1 id="title">حلال هوكايدو</h1>
   <p id="subtitle">تحقق من المنتجات في متاجر هوكايدو قبل الشراء</p>
   <div class="langs">
@@ -75,6 +87,10 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 30px;l
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M11 8v8M15 8v8M18 8v8"/></svg>
     <span id="scanBtnText">امسح الباركود بالكاميرا</span>
   </button>
+  <div class="favbar">
+    <button id="tabAll" class="active">كل المنتجات</button>
+    <button id="tabFav">المفضلة (0)</button>
+  </div>
   <div class="filters">
     <select id="fVerdict"></select>
     <select id="fCategory"></select>
@@ -110,19 +126,19 @@ const I18N={
  ar:{dir:'rtl',title:'حلال هوكايدو',subtitle:'تحقق من المنتجات في متاجر هوكايدو قبل الشراء',search:'ابحث بالاسم أو أدخل رقم الباركود',go:'بحث',
    allVerdicts:'كل الأحكام',allCategories:'كل التصنيفات',allStores:'كل المتاجر',allBrands:'كل الماركات',allCountries:'كل الدول',
    halal:'حلال',haram:'غير حلال',doubtful:'مشتبه فيه',results:n=>`النتائج: ${n} منتج`,more:'عرض المزيد',
-   empty:'لا توجد نتائج مطابقة. جرّب كلمة أخرى أو امسح التصفية.',notFound:'هذا الباركود غير مسجل بعد في قاعدة البيانات.',scan:'امسح الباركود بالكاميرا',scanTitle:'مسح الباركود',scanHint:'وجّه الكاميرا نحو الباركود حتى يظهر الحكم.',scanStarting:'جارٍ تشغيل الكاميرا…',scanDenied:'لم يتم السماح باستخدام الكاميرا. اسمح بالكاميرا من إعدادات المتصفح، أو أدخل رقم الباركود يدويًا.',scanError:'تعذّر تشغيل الكاميرا على هذا الجهاز. يمكنك إدخال رقم الباركود يدويًا.',close:'إغلاق',
+   empty:'لا توجد نتائج مطابقة. جرّب كلمة أخرى أو امسح التصفية.',allProducts:'كل المنتجات',favorites:'المفضلة',favEmpty:'لا توجد منتجات في المفضلة بعد. اضغط القلب على أي منتج لحفظه هنا على جهازك.',addFav:'حفظ في المفضلة',removeFav:'إزالة من المفضلة',mapAlt:'خريطة هوكايدو الزهرية بأزهار الساكورا',notFound:'هذا الباركود غير مسجل بعد في قاعدة البيانات.',scan:'امسح الباركود بالكاميرا',scanTitle:'مسح الباركود',scanHint:'وجّه الكاميرا نحو الباركود حتى يظهر الحكم.',scanStarting:'جارٍ تشغيل الكاميرا…',scanDenied:'لم يتم السماح باستخدام الكاميرا. اسمح بالكاميرا من إعدادات المتصفح، أو أدخل رقم الباركود يدويًا.',scanError:'تعذّر تشغيل الكاميرا على هذا الجهاز. يمكنك إدخال رقم الباركود يدويًا.',close:'إغلاق',
    noImg:'لا توجد صورة',brand:'الماركة',category:'التصنيف',store:'المتجر',country:'الدولة',barcode:'الباركود',reason:'سبب الحكم',ingredients:'المكونات',
    footer:'قاعدة بيانات مجتمعية للمسلمين في هوكايدو. الأحكام مبنية على مراجعة المكونات المعلنة، وقد تتغير تركيبة المنتجات؛ تحقق دائمًا من عبوة المنتج قبل الشراء.'},
  en:{dir:'ltr',title:'Halal Hokkaido',subtitle:'Check products in Hokkaido stores before you buy',search:'Search by name or enter a barcode number',go:'Search',
    allVerdicts:'All verdicts',allCategories:'All categories',allStores:'All stores',allBrands:'All brands',allCountries:'All countries',
    halal:'Halal',haram:'Not halal',doubtful:'Doubtful',results:n=>`Results: ${n} products`,more:'Show more',
-   empty:'No matching results. Try another word or clear the filters.',notFound:'This barcode is not registered yet.',scan:'Scan barcode with camera',scanTitle:'Scan barcode',scanHint:'Point the camera at the barcode until the verdict appears.',scanStarting:'Starting camera…',scanDenied:'Camera access was not allowed. Allow the camera in your browser settings, or enter the barcode number manually.',scanError:'The camera could not be started on this device. You can enter the barcode number manually.',close:'Close',
+   empty:'No matching results. Try another word or clear the filters.',allProducts:'All products',favorites:'Favorites',favEmpty:'No favorites yet. Tap the heart on any product to save it here on your device.',addFav:'Save to favorites',removeFav:'Remove from favorites',mapAlt:'Pink map of Hokkaido with cherry blossoms',notFound:'This barcode is not registered yet.',scan:'Scan barcode with camera',scanTitle:'Scan barcode',scanHint:'Point the camera at the barcode until the verdict appears.',scanStarting:'Starting camera…',scanDenied:'Camera access was not allowed. Allow the camera in your browser settings, or enter the barcode number manually.',scanError:'The camera could not be started on this device. You can enter the barcode number manually.',close:'Close',
    noImg:'No photo',brand:'Brand',category:'Category',store:'Store',country:'Country',barcode:'Barcode',reason:'Reason',ingredients:'Ingredients',
    footer:'A community database for Muslims in Hokkaido. Verdicts are based on declared ingredients; recipes can change, so always check the pack before buying.'},
  ja:{dir:'ltr',title:'ハラール北海道',subtitle:'北海道のお店で買う前に商品を確認できます',search:'商品名で検索、またはバーコード番号を入力',go:'検索',
    allVerdicts:'すべての判定',allCategories:'すべての分類',allStores:'すべての店舗',allBrands:'すべてのブランド',allCountries:'すべての国',
    halal:'ハラール',haram:'ハラールではない',doubtful:'疑わしい',results:n=>`結果：${n}件`,more:'もっと見る',
-   empty:'該当する商品がありません。別の言葉で検索するか、絞り込みを解除してください。',notFound:'このバーコードはまだ登録されていません。',scan:'カメラでバーコードを読み取る',scanTitle:'バーコード読み取り',scanHint:'判定が表示されるまで、カメラをバーコードに向けてください。',scanStarting:'カメラを起動しています…',scanDenied:'カメラの使用が許可されていません。ブラウザの設定でカメラを許可するか、バーコード番号を手入力してください。',scanError:'この端末ではカメラを起動できませんでした。バーコード番号を手入力できます。',close:'閉じる',
+   empty:'該当する商品がありません。別の言葉で検索するか、絞り込みを解除してください。',allProducts:'すべての商品',favorites:'お気に入り',favEmpty:'お気に入りはまだありません。商品のハートを押すと、この端末に保存されます。',addFav:'お気に入りに保存',removeFav:'お気に入りから削除',mapAlt:'桜のあるピンク色の北海道の地図',notFound:'このバーコードはまだ登録されていません。',scan:'カメラでバーコードを読み取る',scanTitle:'バーコード読み取り',scanHint:'判定が表示されるまで、カメラをバーコードに向けてください。',scanStarting:'カメラを起動しています…',scanDenied:'カメラの使用が許可されていません。ブラウザの設定でカメラを許可するか、バーコード番号を手入力してください。',scanError:'この端末ではカメラを起動できませんでした。バーコード番号を手入力できます。',close:'閉じる',
    noImg:'写真なし',brand:'ブランド',category:'分類',store:'店舗',country:'国',barcode:'バーコード',reason:'判定理由',ingredients:'原材料',
    footer:'北海道のムスリムのためのコミュニティデータベースです。判定は表示原材料に基づきます。配合が変わる場合があるため、購入前に必ずパッケージをご確認ください。'}
 };
@@ -134,9 +150,28 @@ const CAT={ 'حلويات وشوكولاتة':['Sweets & Chocolate','お菓子�
 const COUNTRY={'اليابان':['Japan','日本'],'إسبانيا':['Spain','スペイン'],'أمريكا':['USA','アメリカ'],'الصين':['China','中国'],'فيتنام':['Vietnam','ベトナム'],
  'الهند':['India','インド'],'الدنمارك':['Denmark','デンマーク'],'كوريا الجنوبية':['South Korea','韓国'],'سريلانكا':['Sri Lanka','スリランカ'],
  'إيطاليا':['Italy','イタリア'],'ماليزيا':['Malaysia','マレーシア'],'تركيا':['Turkey','トルコ'],'تايلاند':['Thailand','タイ'],'اليونان':['Greece','ギリシャ'],
- 'ألمانيا':['Germany','ドイツ'],'ليتوانيا':['Lithuania','リトアニア']};
+ 'ألمانيا':['Germany','ドイツ'],'ليتوانيا':['Lithuania','リトアニア'],'فرنسا':['France','フランス'],'تايوان':['Taiwan','台湾'],'الإمارات العربية المتحدة':['UAE','アラブ首長国連邦'],'الإمارات':['UAE','アラブ首長国連邦']};
 let lang=localStorage.getItem('hh-lang')||'ar';
-let products=[],filtered=[],shown=60;
+let products=[],filtered=[],shown=60,favOnly=false;
+let favorites=new Set(JSON.parse(localStorage.getItem('hh-favorites')||'[]').map(String));
+function saveFavorites(){localStorage.setItem('hh-favorites',JSON.stringify([...favorites]));updateFavTabs();}
+function isFav(p){return favorites.has(String(p.barcode));}
+function toggleFav(p){
+  const code=String(p.barcode);
+  if(favorites.has(code))favorites.delete(code);else favorites.add(code);
+  saveFavorites();
+}
+function heartSvg(){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';}
+function favButton(p,withText){
+  const active=isFav(p);
+  return `<button type="button" class="favbtn${active?' active':''}" data-barcode="${esc(p.barcode)}" aria-pressed="${active}" aria-label="${esc(active?t().removeFav:t().addFav)}" title="${esc(active?t().removeFav:t().addFav)}">${heartSvg()}${withText?`<span>${esc(active?t().removeFav:t().addFav)}</span>`:''}</button>`;
+}
+function updateFavTabs(){
+  $('tabAll').textContent=t().allProducts;
+  $('tabFav').textContent=`${t().favorites} (${favorites.size})`;
+  $('tabAll').classList.toggle('active',!favOnly);
+  $('tabFav').classList.toggle('active',favOnly);
+}
 const $=id=>document.getElementById(id);
 const t=()=>I18N[lang];
 function catLabel(c){return lang==='ar'?c:(CAT[c]?CAT[c][lang==='en'?0:1]:c)}
@@ -163,7 +198,7 @@ function applyLang(){
   document.documentElement.lang=lang;document.documentElement.dir=t().dir;
   $('title').textContent=t().title;$('subtitle').textContent=t().subtitle;
   $('q').placeholder=t().search;$('go').textContent=t().go;$('more').textContent=t().more;$('footer').textContent=t().footer;
-  $('scanBtnText').textContent=t().scan;$('scanTitle').textContent=t().scanTitle;$('scanClose').textContent=t().close;
+  $('scanBtnText').textContent=t().scan;$('scanTitle').textContent=t().scanTitle;$('scanClose').textContent=t().close;$('heroMap').alt=t().mapAlt;updateFavTabs();
   document.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
   localStorage.setItem('hh-lang',lang);
   setupFilters();render();
@@ -172,6 +207,7 @@ function doSearch(){
   const q=$('q').value.trim().toLowerCase();
   const v=$('fVerdict').value,c=$('fCategory').value,s=$('fStore').value,b=$('fBrand').value,co=$('fCountry').value;
   filtered=products.filter(p=>{
+    if(favOnly&&!isFav(p))return false;
     if(v&&p.verdict!==v)return false;
     if(c&&p.category!==c)return false;
     if(s&&!p.store.split(',').map(x=>x.trim()).includes(s))return false;
@@ -191,6 +227,7 @@ function render(){
   const slice=filtered.slice(0,shown);
   $('grid').innerHTML=slice.map((p,i)=>`
    <div class="card" data-i="${i}">
+     ${favButton(p,false)}
      <div class="img">${p.image?`<img loading="lazy" src="${esc(p.image)}" alt="${esc(dispName(p))}">`:`<div class="noimg">${esc(t().noImg)}</div>`}</div>
      <div class="body">
        <div class="name">${esc(dispName(p))}</div>
@@ -200,9 +237,14 @@ function render(){
      </div>
    </div>`).join('');
   $('empty').style.display=filtered.length?'none':'block';
-  if(!filtered.length)$('empty').textContent=t().empty;
+  if(!filtered.length)$('empty').textContent=favOnly?t().favEmpty:t().empty;
   $('more').style.display=filtered.length>shown?'block':'none';
   document.querySelectorAll('.card').forEach(el=>el.onclick=()=>openDetail(slice[+el.dataset.i]));
+  document.querySelectorAll('.card .favbtn').forEach(btn=>btn.onclick=e=>{
+    e.stopPropagation();
+    const p=products.find(x=>String(x.barcode)===btn.dataset.barcode);
+    if(p){toggleFav(p);doSearch();}
+  });
 }
 function openDetail(p){
   const rows=[[t().brand,p.brand],[t().category,catLabel(p.category)],[t().store,p.store],[t().country,countryLabel(p.country)],[t().barcode,p.barcode],[t().reason,p.reason]]
@@ -212,10 +254,12 @@ function openDetail(p){
     ${p.image?`<img class="big" src="${esc(p.image)}" alt="${esc(dispName(p))}">`:''}
     <h2>${esc(dispName(p))}</h2>
     ${subName(p)?`<div class="row">${esc(subName(p))}</div>`:''}
-    <div class="row"><span class="badge ${esc(p.verdict)}">${esc(t()[p.verdict]||p.verdict)}</span></div>
+    <div class="detailTop"><span class="badge ${esc(p.verdict)}">${esc(t()[p.verdict]||p.verdict)}</span>${favButton(p,true)}</div>
     ${rows}
     ${p.ingredients?`<div class="row"><b>${esc(t().ingredients)}:</b></div><div class="ing" dir="auto">${esc(p.ingredients)}</div>`:''}`;
   $('modal').classList.add('open');
+  const fb=$('sheet').querySelector('.favbtn');
+  if(fb)fb.onclick=()=>{toggleFav(p);openDetail(p);doSearch();};
 }
 $('modal').onclick=e=>{if(e.target.id==='modal')$('modal').classList.remove('open')};
 document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;applyLang();doSearch();});
@@ -224,6 +268,8 @@ $('q').oninput=doSearch;
 $('go').onclick=doSearch;
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch()});
 $('more').onclick=()=>{shown+=60;render();};
+$('tabAll').onclick=()=>{favOnly=false;updateFavTabs();doSearch();};
+$('tabFav').onclick=()=>{favOnly=true;updateFavTabs();doSearch();};
 /* ---- Barcode camera scanning (native BarcodeDetector on Android/Chrome, ZXing fallback for iPhone Safari) ---- */
 let scanning=false,scanStream=null,scanReader=null,scanTimer=null,zxingPromise=null;
 function loadZXing(){
