@@ -20886,5 +20886,47 @@
   "reason": "",
   "ingredients": "小麦粉、マーガリン、砂糖、卵、乳等を主要原料とする食品、加工油脂、パン酵母、食塩、食用油脂、醸造酢加工品／香料、V.C、酸化防止剤、カロチノイド色素",
   "image": "images/4903318045045.jpg"
+ },
+ {
+  "barcode": "4971410700261",
+  "name": "野菜仕立てのキーマカレー 180g",
+  "name_en": "Vegetable Keema Curry 180g",
+  "name_ar": "كاري كيما بالخضار 180 غرام",
+  "brand": "上原食品工業",
+  "category": "أكل جاهز",
+  "store": "Gyomu Super",
+  "country": "اليابان",
+  "verdict": "halal",
+  "reason": "",
+  "ingredients": "طماطم، حمص، حليب جوز الهند، بروتين صويا، بصل، دقيق أرز، جزر، سكر، بهارات، زيت نباتي، ملح",
+  "image": "images/4971410700261.jpg"
+ },
+ {
+  "barcode": "4976750672049",
+  "name": "クリームチーズ Primar 100g",
+  "name_en": "Cream Cheese Primar 100g",
+  "name_ar": "جبن كريمي بريمار 100 غرام",
+  "brand": "北海道乳業",
+  "category": "ألبان",
+  "store": "",
+  "country": "اليابان",
+  "verdict": "halal",
+  "reason": "",
+  "ingredients": "حليب هوكايدو، ملح / مستحلب، مادة حافظة",
+  "image": "images/4976750672049.jpg"
+ },
+ {
+  "barcode": "4970714000206",
+  "name": "ドライイースト 6g×3袋",
+  "name_en": "Dry Yeast 6g x 3",
+  "name_ar": "خميرة جافة 6 غرام × 3",
+  "brand": "井上清助商店",
+  "category": "بهارات وتوابل",
+  "store": "",
+  "country": "اليابان",
+  "verdict": "halal",
+  "reason": "",
+  "ingredients": "خميرة خبز / مستحلب، فيتامين C",
+  "image": "images/4970714000206.jpg"
  }
 ]
