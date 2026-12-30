@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حلال هوكايدو | Halal Hokkaido | ハラール北海道</title>
+<meta name="description" content="ابحث عن المنتجات الحلال في هوكايدو بالباركود أو الاسم. Search halal products in Hokkaido by barcode or name.">
+<style>
+:root{--pink:#e75480;--pink-dark:#c73e6d;--bg:#fff7fa;--card:#fff;--text:#33202a;--muted:#8a6b78;--border:#f3d3df;--green:#1e8e4f;--red:#c0392b;--amber:#b7791f}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{background:linear-gradient(135deg,var(--pink),var(--pink-dark));color:#fff;padding:22px 16px 18px;text-align:center}
+header h1{margin:0;font-size:30px}
+header p{margin:6px 0 0;opacity:.92;font-size:14px}
+.langs{margin-top:12px;display:flex;gap:8px;justify-content:center}
+.langs button{border:2px solid #fff;background:transparent;color:#fff;border-radius:999px;padding:5px 16px;font-size:14px;cursor:pointer}
+.langs button.active{background:#fff;color:var(--pink-dark);font-weight:700}
+main{max-width:1100px;margin:0 auto;padding:16px 12px 40px}
+.searchbox{display:flex;gap:8px;margin-bottom:10px}
+.searchbox input{flex:1;padding:13px 14px;border:2px solid var(--border);border-radius:14px;font-size:16px;background:#fff;min-width:0}
+.searchbox button{background:var(--pink);color:#fff;border:0;border-radius:14px;padding:0 20px;font-size:16px;cursor:pointer}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px}
+.filters select{padding:11px;border:2px solid var(--border);border-radius:12px;background:#fff;font-size:15px;width:100%}
+.count{color:var(--muted);margin:4px 2px 12px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
+.card .img{aspect-ratio:1/1;background:#fdf0f4;display:flex;align-items:center;justify-content:center}
+.card .img img{width:100%;height:100%;object-fit:contain}
+.card .noimg{color:var(--muted);font-size:13px;padding:10px;text-align:center}
+.card .body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card .name{font-weight:700;font-size:15px;line-height:1.35}
+.card .sub{color:var(--muted);font-size:13px;line-height:1.35}
+.badge{align-self:flex-start;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;color:#fff;margin-top:auto}
+.badge.halal{background:var(--green)}.badge.haram{background:var(--red)}.badge.doubtful{background:var(--amber)}
+.empty{text-align:center;color:var(--muted);padding:40px 10px;font-size:16px}
+.more{display:block;margin:22px auto 0;background:var(--pink);color:#fff;border:0;border-radius:14px;padding:13px 34px;font-size:16px;cursor:pointer}
+.modal{position:fixed;inset:0;background:rgba(40,10,25,.55);display:none;align-items:flex-end;justify-content:center;z-index:10}
+.modal.open{display:flex}
+.sheet{background:#fff;border-radius:20px 20px 0 0;max-width:640px;width:100%;max-height:92vh;overflow:auto;padding:18px}
+@media(min-width:700px){.modal{align-items:center}.sheet{border-radius:20px}}
+.sheet img.big{width:100%;max-height:340px;object-fit:contain;background:#fdf0f4;border-radius:14px}
+.sheet h2{margin:12px 0 4px;font-size:20px}
+.sheet .row{margin:8px 0;font-size:15px;line-height:1.6}
+.sheet .row b{color:var(--pink-dark)}
+.sheet .ing{white-space:pre-wrap;word-break:break-word;background:#fdf6f8;border-radius:12px;padding:10px;font-size:14px;line-height:1.7}
+.close{float:inline-end;background:#fdf0f4;border:0;border-radius:999px;width:36px;height:36px;font-size:18px;cursor:pointer}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 30px;line-height:1.7}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">حلال هوكايدو</h1>
+  <p id="subtitle">تحقق من المنتجات في متاجر هوكايدو قبل الشراء</p>
+  <div class="langs">
+    <button data-lang="ar" class="active">العربية</button>
+    <button data-lang="en">English</button>
+    <button data-lang="ja">日本語</button>
+  </div>
+</header>
+<main>
+  <div class="searchbox">
+    <input id="q" type="search" placeholder="ابحث بالاسم أو أدخل رقم الباركود">
+    <button id="go">بحث</button>
+  </div>
+  <div class="filters">
+    <select id="fVerdict"></select>
+    <select id="fCategory"></select>
+    <select id="fStore"></select>
+    <select id="fBrand"></select>
+    <select id="fCountry"></select>
+  </div>
+  <div class="count" id="count"></div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" style="display:none"></div>
+  <button class="more" id="more" style="display:none"></button>
+</main>
+<footer id="footer"></footer>
+
+<div class="modal" id="modal">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<script>
+const I18N={
+ ar:{dir:'rtl',title:'حلال هوكايدو',subtitle:'تحقق من المنتجات في متاجر هوكايدو قبل الشراء',search:'ابحث بالاسم أو أدخل رقم الباركود',go:'بحث',
+   allVerdicts:'كل الأحكام',allCategories:'كل التصنيفات',allStores:'كل المتاجر',allBrands:'كل الماركات',allCountries:'كل الدول',
+   halal:'حلال',haram:'غير حلال',doubtful:'مشتبه فيه',results:n=>`النتائج: ${n} منتج`,more:'عرض المزيد',
+   empty:'لا توجد نتائج مطابقة. جرّب كلمة أخرى أو امسح التصفية.',notFound:'هذا الباركود غير مسجل بعد في قاعدة البيانات.',
+   noImg:'لا توجد صورة',brand:'الماركة',category:'التصنيف',store:'المتجر',country:'الدولة',barcode:'الباركود',reason:'سبب الحكم',ingredients:'المكونات',
+   footer:'قاعدة بيانات مجتمعية للمسلمين في هوكايدو. الأحكام مبنية على مراجعة المكونات المعلنة، وقد تتغير تركيبة المنتجات؛ تحقق دائمًا من عبوة المنتج قبل الشراء.'},
+ en:{dir:'ltr',title:'Halal Hokkaido',subtitle:'Check products in Hokkaido stores before you buy',search:'Search by name or enter a barcode number',go:'Search',
+   allVerdicts:'All verdicts',allCategories:'All categories',allStores:'All stores',allBrands:'All brands',allCountries:'All countries',
+   halal:'Halal',haram:'Not halal',doubtful:'Doubtful',results:n=>`Results: ${n} products`,more:'Show more',
+   empty:'No matching results. Try another word or clear the filters.',notFound:'This barcode is not registered yet.',
+   noImg:'No photo',brand:'Brand',category:'Category',store:'Store',country:'Country',barcode:'Barcode',reason:'Reason',ingredients:'Ingredients',
+   footer:'A community database for Muslims in Hokkaido. Verdicts are based on declared ingredients; recipes can change, so always check the pack before buying.'},
+ ja:{dir:'ltr',title:'ハラール北海道',subtitle:'北海道のお店で買う前に商品を確認できます',search:'商品名で検索、またはバーコード番号を入力',go:'検索',
+   allVerdicts:'すべての判定',allCategories:'すべての分類',allStores:'すべての店舗',allBrands:'すべてのブランド',allCountries:'すべての国',
+   halal:'ハラール',haram:'ハラールではない',doubtful:'疑わしい',results:n=>`結果：${n}件`,more:'もっと見る',
+   empty:'該当する商品がありません。別の言葉で検索するか、絞り込みを解除してください。',notFound:'このバーコードはまだ登録されていません。',
+   noImg:'写真なし',brand:'ブランド',category:'分類',store:'店舗',country:'国',barcode:'バーコード',reason:'判定理由',ingredients:'原材料',
+   footer:'北海道のムスリムのためのコミュニティデータベースです。判定は表示原材料に基づきます。配合が変わる場合があるため、購入前に必ずパッケージをご確認ください。'}
+};
+const CAT={ 'حلويات وشوكولاتة':['Sweets & Chocolate','お菓子・チョコレート'],'مقرمشات':['Snacks','スナック菓子'],'ألبان':['Dairy','乳製品'],
+ 'مشروبات':['Drinks','飲料'],'مخبوزات':['Bakery','パン'],'آيس كريم':['Ice Cream','アイスクリーム'],'بهارات وتوابل':['Spices','スパイス・調味料'],
+ 'عجائن':['Noodles & Pasta','麺類'],'أكل جاهز':['Ready Meals','惣菜・レトルト'],'صلصات':['Sauces','ソース・調味料'],'مجمدات':['Frozen','冷凍食品'],
+ 'معلبات':['Canned Food','缶詰'],'أرز وحبوب':['Rice & Grains','米・穀物'],'عسل ومربيات':['Honey & Jam','はちみつ・ジャム'],'زيوت':['Oils','油'],
+ 'لبن أطفال':['Baby Formula','育児用ミルク'],'فيتامينات ومكملات':['Vitamins & Supplements','ビタミン・サプリメント'],'مخللات':['Pickles','漬物']};
+const COUNTRY={'اليابان':['Japan','日本'],'إسبانيا':['Spain','スペイン'],'أمريكا':['USA','アメリカ'],'الصين':['China','中国'],'فيتنام':['Vietnam','ベトナム'],
+ 'الهند':['India','インド'],'الدنمارك':['Denmark','デンマーク'],'كوريا الجنوبية':['South Korea','韓国'],'سريلانكا':['Sri Lanka','スリランカ'],
+ 'إيطاليا':['Italy','イタリア'],'ماليزيا':['Malaysia','マレーシア'],'تركيا':['Turkey','トルコ'],'تايلاند':['Thailand','タイ'],'اليونان':['Greece','ギリシャ'],
+ 'ألمانيا':['Germany','ドイツ'],'ليتوانيا':['Lithuania','リトアニア']};
+let lang=localStorage.getItem('hh-lang')||'ar';
+let products=[],filtered=[],shown=60;
+const $=id=>document.getElementById(id);
+const t=()=>I18N[lang];
+function catLabel(c){return lang==='ar'?c:(CAT[c]?CAT[c][lang==='en'?0:1]:c)}
+function countryLabel(c){return lang==='ar'?c:(COUNTRY[c]?COUNTRY[c][lang==='en'?0:1]:c)}
+function dispName(p){return lang==='ar'?(p.name_ar||p.name):lang==='en'?(p.name_en||p.name):p.name}
+function subName(p){return lang==='ar'?p.name:(p.name!==dispName(p)?p.name:'')}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+function fillSelect(id,values,labelFn,allLabel){
+  const sel=$(id),cur=sel.value;
+  sel.innerHTML=`<option value="">${esc(allLabel)}</option>`+values.map(v=>`<option value="${esc(v)}">${esc(labelFn(v))}</option>`).join('');
+  sel.value=cur;
+}
+function setupFilters(){
+  fillSelect('fVerdict',['halal','haram','doubtful'],v=>t()[v],t().allVerdicts);
+  const uniq=k=>[...new Set(products.map(p=>p[k]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ar'));
+  fillSelect('fCategory',uniq('category'),catLabel,t().allCategories);
+  const stores=[...new Set(products.flatMap(p=>p.store.split(',').map(s=>s.trim())).filter(Boolean))].sort();
+  fillSelect('fStore',stores,v=>v,t().allStores);
+  fillSelect('fBrand',uniq('brand'),v=>v,t().allBrands);
+  fillSelect('fCountry',uniq('country'),countryLabel,t().allCountries);
+}
+function applyLang(){
+  document.documentElement.lang=lang;document.documentElement.dir=t().dir;
+  $('title').textContent=t().title;$('subtitle').textContent=t().subtitle;
+  $('q').placeholder=t().search;$('go').textContent=t().go;$('more').textContent=t().more;$('footer').textContent=t().footer;
+  document.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
+  localStorage.setItem('hh-lang',lang);
+  setupFilters();render();
+}
+function doSearch(){
+  const q=$('q').value.trim().toLowerCase();
+  const v=$('fVerdict').value,c=$('fCategory').value,s=$('fStore').value,b=$('fBrand').value,co=$('fCountry').value;
+  filtered=products.filter(p=>{
+    if(v&&p.verdict!==v)return false;
+    if(c&&p.category!==c)return false;
+    if(s&&!p.store.split(',').map(x=>x.trim()).includes(s))return false;
+    if(b&&p.brand!==b)return false;
+    if(co&&p.country!==co)return false;
+    if(q){
+      const hay=[p.barcode,p.name,p.name_en,p.name_ar,p.brand,p.category,catLabel(p.category),p.store,p.country,countryLabel(p.country)].join(' ').toLowerCase();
+      if(!hay.includes(q))return false;
+    }
+    return true;
+  });
+  shown=60;render();
+  if(/^\d{8,14}$/.test(q)&&filtered.length===0){$('empty').textContent=t().notFound;$('empty').style.display='block';}
+}
+function render(){
+  $('count').textContent=t().results(filtered.length);
+  const slice=filtered.slice(0,shown);
+  $('grid').innerHTML=slice.map((p,i)=>`
+   <div class="card" data-i="${i}">
+     <div class="img">${p.image?`<img loading="lazy" src="${esc(p.image)}" alt="${esc(dispName(p))}">`:`<div class="noimg">${esc(t().noImg)}</div>`}</div>
+     <div class="body">
+       <div class="name">${esc(dispName(p))}</div>
+       ${subName(p)?`<div class="sub">${esc(subName(p))}</div>`:''}
+       <div class="sub">${esc(p.brand)}${p.category?' · '+esc(catLabel(p.category)):''}</div>
+       <span class="badge ${esc(p.verdict)}">${esc(t()[p.verdict]||p.verdict)}</span>
+     </div>
+   </div>`).join('');
+  $('empty').style.display=filtered.length?'none':'block';
+  if(!filtered.length)$('empty').textContent=t().empty;
+  $('more').style.display=filtered.length>shown?'block':'none';
+  document.querySelectorAll('.card').forEach(el=>el.onclick=()=>openDetail(slice[+el.dataset.i]));
+}
+function openDetail(p){
+  const rows=[[t().brand,p.brand],[t().category,catLabel(p.category)],[t().store,p.store],[t().country,countryLabel(p.country)],[t().barcode,p.barcode],[t().reason,p.reason]]
+    .filter(r=>r[1]).map(r=>`<div class="row"><b>${esc(r[0])}:</b> ${esc(r[1])}</div>`).join('');
+  $('sheet').innerHTML=`
+    <button class="close" onclick="document.getElementById('modal').classList.remove('open')">✕</button>
+    ${p.image?`<img class="big" src="${esc(p.image)}" alt="${esc(dispName(p))}">`:''}
+    <h2>${esc(dispName(p))}</h2>
+    ${subName(p)?`<div class="row">${esc(subName(p))}</div>`:''}
+    <div class="row"><span class="badge ${esc(p.verdict)}">${esc(t()[p.verdict]||p.verdict)}</span></div>
+    ${rows}
+    ${p.ingredients?`<div class="row"><b>${esc(t().ingredients)}:</b></div><div class="ing" dir="auto">${esc(p.ingredients)}</div>`:''}`;
+  $('modal').classList.add('open');
+}
+$('modal').onclick=e=>{if(e.target.id==='modal')$('modal').classList.remove('open')};
+document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;applyLang();doSearch();});
+['fVerdict','fCategory','fStore','fBrand','fCountry'].forEach(id=>$(id).onchange=doSearch);
+$('q').oninput=doSearch;
+$('go').onclick=doSearch;
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch()});
+$('more').onclick=()=>{shown+=60;render();};
+fetch('products.json').then(r=>r.json()).then(data=>{products=data;filtered=data;applyLang();})
+ .catch(()=>{$('empty').textContent='تعذر تحميل البيانات';$('empty').style.display='block';});
+</script>
+</body>
+</html>
