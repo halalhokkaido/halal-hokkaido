@@ -109,6 +109,8 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 30px;l
     <button id="tabSupport">💗 ادعم</button>
   </div>
   <div class="freshNotice" id="freshNotice" style="display:none"></div>
+  <div class="freshNotice" id="storageNotice" style="display:none"></div>
+  <div class="freshNotice" id="restoreBar" style="display:none"></div>
   <div class="filters">
     <select id="fVerdict"></select>
     <select id="fCategory"></select>
@@ -156,21 +158,21 @@ const I18N={
  ar:{dir:'rtl',title:'حلال هوكايدو',subtitle:'تحقق من المنتجات في متاجر هوكايدو قبل الشراء',search:'ابحث بالاسم أو أدخل رقم الباركود',go:'بحث',
    allVerdicts:'كل الأحكام',allCategories:'كل التصنيفات',allStores:'كل المتاجر',allBrands:'كل الماركات',allCountries:'كل الدول',
    halal:'حلال',haram:'غير حلال',doubtful:'مشتبه فيه',results:n=>`النتائج: ${n} منتج`,more:'عرض المزيد',
-   empty:'لا توجد نتائج مطابقة. جرّب كلمة أخرى أو امسح التصفية.',allProducts:'كل المنتجات',favorites:'المفضلة',favEmpty:'لا توجد منتجات في المفضلة بعد. اضغط القلب على أي منتج لحفظه هنا على جهازك.',addFav:'حفظ في المفضلة',removeFav:'إزالة من المفضلة',freshSei:'طازج سيكومارت',freshSeven:'طازج سفن إليفن',price:'السعر',freshNotice:'منتجات طازجة من غير باركود ثابت، تُعرف بالصورة والاسم. مكونات المنتجات الطازجة قد تتغير، فتحقق من العبوة قبل الشراء.',mapAlt:'خريطة هوكايدو الزهرية بأزهار الساكورا',notFound:code=>`هذا المنتج غير مسجل بعد (الباركود: ${code}). هذا لا يعني أنه غير حلال؛ لم نتحقق منه بعد. تأكد من الرقم، أو ابحث بالاسم، أو أرسل لنا صورة المنتج والباركود لإضافته.`,invalidBarcode:code=>`يبدو أن رقم الباركود غير صحيح (${code}). تأكد من كل الأرقام وحاول مرة أخرى، أو امسحه بالكاميرا.`,sendProduct:'أرسل هذا المنتج لإضافته',mailSubject:code=>`طلب إضافة منتج - باركود ${code}`,mailBody:code=>`السلام عليكم،\nأريد إضافة منتج غير مسجل.\nالباركود: ${code}\nاسم المنتج:\nالمتجر:\nسأرفق صورة المنتج والباركود.\nشكرًا لكم.`,loading:'جارٍ تحميل المنتجات…',loadError:'تعذّر تحميل بيانات المنتجات. تحقق من الاتصال وحاول مرة أخرى.',retry:'إعادة المحاولة',scanInvalid:'هذا الرمز ليس رقم باركود. وجّه الكاميرا نحو باركود المنتج.',scan:'امسح الباركود بالكاميرا',scanTitle:'مسح الباركود',scanHint:'وجّه الكاميرا نحو الباركود حتى يظهر الحكم.',scanChecking:'تمت قراءة رقم، جارٍ التحقق… ثبّت الهاتف لحظة.',scanTips:'لم يُقرأ الباركود بعد. قرّب الهاتف قليلًا أو أبعده، وحسّن الإضاءة، وثبّت يدك، وتأكد أن الباركود كامل داخل الإطار. يمكنك أيضًا إغلاق الكاميرا وإدخال الرقم يدويًا.',scanStarting:'جارٍ تشغيل الكاميرا…',scanDenied:'لم يتم السماح باستخدام الكاميرا. اسمح بالكاميرا من إعدادات المتصفح، أو أدخل رقم الباركود يدويًا.',scanError:'تعذّر تشغيل الكاميرا على هذا الجهاز. يمكنك إدخال رقم الباركود يدويًا.',close:'إغلاق',
+   empty:'لا توجد نتائج مطابقة. جرّب كلمة أخرى أو امسح التصفية.',allProducts:'كل المنتجات',favorites:'المفضلة',favEmpty:'لا توجد منتجات في المفضلة بعد. اضغط القلب على أي منتج لحفظه هنا على جهازك.',addFav:'حفظ في المفضلة',removeFav:'إزالة من المفضلة',freshSei:'طازج سيكومارت',freshSeven:'طازج سفن إليفن',price:'السعر',freshNotice:'منتجات طازجة من غير باركود ثابت، تُعرف بالصورة والاسم. مكونات المنتجات الطازجة قد تتغير، فتحقق من العبوة قبل الشراء.',mapAlt:'خريطة هوكايدو الزهرية بأزهار الساكورا',notFound:code=>`هذا المنتج غير مسجل بعد (الباركود: ${code}). هذا لا يعني أنه غير حلال؛ لم نتحقق منه بعد. تأكد من الرقم، أو ابحث بالاسم، أو أرسل لنا صورة المنتج والباركود لإضافته.`,invalidBarcode:code=>`يبدو أن رقم الباركود غير صحيح (${code}). تأكد من كل الأرقام وحاول مرة أخرى، أو امسحه بالكاميرا.`,sendProduct:'أرسل هذا المنتج لإضافته',mailSubject:code=>`طلب إضافة منتج - باركود ${code}`,mailBody:code=>`السلام عليكم،\nأريد إضافة منتج غير مسجل.\nالباركود: ${code}\nاسم المنتج:\nالمتجر:\nسأرفق صورة المنتج والباركود.\nشكرًا لكم.`,loading:'جارٍ تحميل المنتجات…',loadError:'تعذّر تحميل بيانات المنتجات. تحقق من الاتصال وحاول مرة أخرى.',retry:'إعادة المحاولة',scanInvalid:'هذا الرمز ليس رقم باركود. وجّه الكاميرا نحو باركود المنتج.',scan:'امسح الباركود بالكاميرا',scanTitle:'مسح الباركود',scanHint:'وجّه الكاميرا نحو الباركود حتى يظهر الحكم.',scanChecking:'تمت قراءة رقم، جارٍ التحقق… ثبّت الهاتف لحظة.',scanTips:'لم يُقرأ الباركود بعد. قرّب الهاتف قليلًا أو أبعده، وحسّن الإضاءة، وثبّت يدك، وتأكد أن الباركود كامل داخل الإطار. يمكنك أيضًا إغلاق الكاميرا وإدخال الرقم يدويًا.',scanStarting:'جارٍ تشغيل الكاميرا…',scanDenied:'لم يتم السماح باستخدام الكاميرا. اسمح بالكاميرا من إعدادات المتصفح، أو أدخل رقم الباركود يدويًا.',scanError:'تعذّر تشغيل الكاميرا على هذا الجهاز. يمكنك إدخال رقم الباركود يدويًا.',close:'إغلاق',storageWarn:'تعذّر حفظ المفضلة واللغة على هذا الجهاز، فستبقى لهذه الجلسة فقط. البحث والمسح يعملان كالمعتاد.',freshFilterEmpty:'لا توجد منتجات طازجة مطابقة للتصفية الحالية في هذا القسم. جرّب تغيير الحكم أو مسح التصفية.',freshBadge:'طازج',restoreSearch:code=>`العودة إلى نتيجة الباركود ${code}`,
    noImg:'لا توجد صورة',brand:'الماركة',category:'التصنيف',store:'المتجر',country:'الدولة',barcode:'الباركود',reason:'سبب الحكم',ingredients:'المكونات',lastReviewed:'آخر مراجعة',
    tabContact:'🌸 تواصل معنا',tabSupport:'💗 ادعم',contactTitle:'🌸 تواصل معنا',contactText:'هل لديك منتج تريد إضافته، أو معلومة أو ملاحظة؟ راسلنا وسنرد عليك.',contactBtn:'إرسال بريد إلكتروني',supportTitle:'💗 ادعم حلال هوكايدو',supportText:'الموقع مجاني للجميع. دعمك يساعدنا على إضافة منتجات أكثر والحفاظ على الموقع.',supportBtn:'الدعم عبر PayPal',supportNote:'جزاكم الله خيرًا.',
    footer:'قاعدة بيانات مجتمعية للمسلمين في هوكايدو. الأحكام مبنية على مراجعة المكونات المعلنة، وقد تتغير تركيبة المنتجات؛ تحقق دائمًا من عبوة المنتج قبل الشراء.'},
  en:{dir:'ltr',title:'Halal Hokkaido',subtitle:'Check products in Hokkaido stores before you buy',search:'Search by name or enter a barcode number',go:'Search',
    allVerdicts:'All verdicts',allCategories:'All categories',allStores:'All stores',allBrands:'All brands',allCountries:'All countries',
    halal:'Halal',haram:'Not halal',doubtful:'Doubtful',results:n=>`Results: ${n} products`,more:'Show more',
-   empty:'No matching results. Try another word or clear the filters.',allProducts:'All products',favorites:'Favorites',favEmpty:'No favorites yet. Tap the heart on any product to save it here on your device.',addFav:'Save to favorites',removeFav:'Remove from favorites',freshSei:'Seicomart Fresh',freshSeven:'Seven-Eleven Fresh',price:'Price',freshNotice:'Fresh items with no fixed barcode, identified by photo and name. Fresh recipes can change, so check the pack before buying.',mapAlt:'Pink map of Hokkaido with cherry blossoms',notFound:code=>`This product is not registered yet (barcode: ${code}). That does not mean it is not halal; we have not checked it yet. Check the number, search by name, or send us a photo of the product and its barcode so we can add it.`,invalidBarcode:code=>`This barcode number looks incorrect (${code}). Check every digit and try again, or scan it with the camera.`,sendProduct:'Send this product to be added',mailSubject:code=>`Product addition request - barcode ${code}`,mailBody:code=>`Hello,\nI would like to add an unregistered product.\nBarcode: ${code}\nProduct name:\nStore:\nI will attach a photo of the product and its barcode.\nThank you.`,loading:'Loading products…',loadError:'Product data could not be loaded. Check your connection and try again.',retry:'Try again',scanInvalid:'This code is not a barcode number. Point the camera at the product barcode.',scan:'Scan barcode with camera',scanTitle:'Scan barcode',scanHint:'Point the camera at the barcode until the verdict appears.',scanChecking:'A number was read — verifying… hold the phone steady for a moment.',scanTips:'The barcode has not been read yet. Move the phone a little closer or farther away, improve the light, hold your hand steady, and make sure the whole barcode is inside the frame. You can also close the camera and type the number.',scanStarting:'Starting camera…',scanDenied:'Camera access was not allowed. Allow the camera in your browser settings, or enter the barcode number manually.',scanError:'The camera could not be started on this device. You can enter the barcode number manually.',close:'Close',
+   empty:'No matching results. Try another word or clear the filters.',allProducts:'All products',favorites:'Favorites',favEmpty:'No favorites yet. Tap the heart on any product to save it here on your device.',addFav:'Save to favorites',removeFav:'Remove from favorites',freshSei:'Seicomart Fresh',freshSeven:'Seven-Eleven Fresh',price:'Price',freshNotice:'Fresh items with no fixed barcode, identified by photo and name. Fresh recipes can change, so check the pack before buying.',mapAlt:'Pink map of Hokkaido with cherry blossoms',notFound:code=>`This product is not registered yet (barcode: ${code}). That does not mean it is not halal; we have not checked it yet. Check the number, search by name, or send us a photo of the product and its barcode so we can add it.`,invalidBarcode:code=>`This barcode number looks incorrect (${code}). Check every digit and try again, or scan it with the camera.`,sendProduct:'Send this product to be added',mailSubject:code=>`Product addition request - barcode ${code}`,mailBody:code=>`Hello,\nI would like to add an unregistered product.\nBarcode: ${code}\nProduct name:\nStore:\nI will attach a photo of the product and its barcode.\nThank you.`,loading:'Loading products…',loadError:'Product data could not be loaded. Check your connection and try again.',retry:'Try again',scanInvalid:'This code is not a barcode number. Point the camera at the product barcode.',scan:'Scan barcode with camera',scanTitle:'Scan barcode',scanHint:'Point the camera at the barcode until the verdict appears.',scanChecking:'A number was read — verifying… hold the phone steady for a moment.',scanTips:'The barcode has not been read yet. Move the phone a little closer or farther away, improve the light, hold your hand steady, and make sure the whole barcode is inside the frame. You can also close the camera and type the number.',scanStarting:'Starting camera…',scanDenied:'Camera access was not allowed. Allow the camera in your browser settings, or enter the barcode number manually.',scanError:'The camera could not be started on this device. You can enter the barcode number manually.',close:'Close',storageWarn:'Favorites and language could not be saved on this device, so they will last for this session only. Search and scanning work as usual.',freshFilterEmpty:'No fresh items in this section match the current filters. Try changing the verdict or clearing the filters.',freshBadge:'Fresh',restoreSearch:code=>`Back to barcode result ${code}`,
    noImg:'No photo',brand:'Brand',category:'Category',store:'Store',country:'Country',barcode:'Barcode',reason:'Reason',ingredients:'Ingredients',lastReviewed:'Last reviewed',
    tabContact:'🌸 Contact us',tabSupport:'💗 Support',contactTitle:'🌸 Contact us',contactText:'Do you have a product you would like added, or information or a note? Write to us and we will reply.',contactBtn:'Send an email',supportTitle:'💗 Support Halal Hokkaido',supportText:'This site is free for everyone. Your support helps us add more products and keep the site running.',supportBtn:'Support via PayPal',supportNote:'Thank you.',
    footer:'A community database for Muslims in Hokkaido. Verdicts are based on declared ingredients; recipes can change, so always check the pack before buying.'},
  ja:{dir:'ltr',title:'ハラール北海道',subtitle:'北海道のお店で買う前に商品を確認できます',search:'商品名で検索、またはバーコード番号を入力',go:'検索',
    allVerdicts:'すべての判定',allCategories:'すべての分類',allStores:'すべての店舗',allBrands:'すべてのブランド',allCountries:'すべての国',
    halal:'ハラール',haram:'ハラールではない',doubtful:'疑わしい',results:n=>`結果：${n}件`,more:'もっと見る',
-   empty:'該当する商品がありません。別の言葉で検索するか、絞り込みを解除してください。',allProducts:'すべての商品',favorites:'お気に入り',favEmpty:'お気に入りはまだありません。商品のハートを押すと、この端末に保存されます。',addFav:'お気に入りに保存',removeFav:'お気に入りから削除',freshSei:'セイコーマート フレッシュ',freshSeven:'セブン-イレブン フレッシュ',price:'価格',freshNotice:'固定のバーコードがないフレッシュ商品です。写真と名前で確認してください。配合が変わる場合があるため、購入前にパッケージをご確認ください。',mapAlt:'桜のあるピンク色の北海道の地図',notFound:code=>`この商品はまだ登録されていません（バーコード：${code}）。ハラールではないという意味ではなく、まだ確認できていない商品です。番号を確認するか、商品名で検索するか、商品とバーコードの写真を送ってください。追加いたします。`,invalidBarcode:code=>`バーコード番号が正しくないようです（${code}）。すべての数字を確認してもう一度お試しいただくか、カメラで読み取ってください。`,sendProduct:'この商品の追加を依頼する',mailSubject:code=>`商品追加のお願い - バーコード ${code}`,mailBody:code=>`こんにちは。\n未登録の商品の追加をお願いします。\nバーコード：${code}\n商品名：\n店舗：\n商品とバーコードの写真を添付します。\nよろしくお願いいたします。`,loading:'商品を読み込んでいます…',loadError:'商品データを読み込めませんでした。接続を確認してもう一度お試しください。',retry:'もう一度試す',scanInvalid:'これはバーコード番号ではありません。カメラを商品のバーコードに向けてください。',scan:'カメラでバーコードを読み取る',scanTitle:'バーコード読み取り',scanHint:'判定が表示されるまで、カメラをバーコードに向けてください。',scanChecking:'番号を読み取りました。確認中です…少しそのまま持ってください。',scanTips:'まだバーコードを読み取れていません。少し近づけるか離し、明るい場所で手ぶれしないように持ち、バーコード全体が枠の中に入るようにしてください。カメラを閉じて番号を手入力することもできます。',scanStarting:'カメラを起動しています…',scanDenied:'カメラの使用が許可されていません。ブラウザの設定でカメラを許可するか、バーコード番号を手入力してください。',scanError:'この端末ではカメラを起動できませんでした。バーコード番号を手入力できます。',close:'閉じる',
+   empty:'該当する商品がありません。別の言葉で検索するか、絞り込みを解除してください。',allProducts:'すべての商品',favorites:'お気に入り',favEmpty:'お気に入りはまだありません。商品のハートを押すと、この端末に保存されます。',addFav:'お気に入りに保存',removeFav:'お気に入りから削除',freshSei:'セイコーマート フレッシュ',freshSeven:'セブン-イレブン フレッシュ',price:'価格',freshNotice:'固定のバーコードがないフレッシュ商品です。写真と名前で確認してください。配合が変わる場合があるため、購入前にパッケージをご確認ください。',mapAlt:'桜のあるピンク色の北海道の地図',notFound:code=>`この商品はまだ登録されていません（バーコード：${code}）。ハラールではないという意味ではなく、まだ確認できていない商品です。番号を確認するか、商品名で検索するか、商品とバーコードの写真を送ってください。追加いたします。`,invalidBarcode:code=>`バーコード番号が正しくないようです（${code}）。すべての数字を確認してもう一度お試しいただくか、カメラで読み取ってください。`,sendProduct:'この商品の追加を依頼する',mailSubject:code=>`商品追加のお願い - バーコード ${code}`,mailBody:code=>`こんにちは。\n未登録の商品の追加をお願いします。\nバーコード：${code}\n商品名：\n店舗：\n商品とバーコードの写真を添付します。\nよろしくお願いいたします。`,loading:'商品を読み込んでいます…',loadError:'商品データを読み込めませんでした。接続を確認してもう一度お試しください。',retry:'もう一度試す',scanInvalid:'これはバーコード番号ではありません。カメラを商品のバーコードに向けてください。',scan:'カメラでバーコードを読み取る',scanTitle:'バーコード読み取り',scanHint:'判定が表示されるまで、カメラをバーコードに向けてください。',scanChecking:'番号を読み取りました。確認中です…少しそのまま持ってください。',scanTips:'まだバーコードを読み取れていません。少し近づけるか離し、明るい場所で手ぶれしないように持ち、バーコード全体が枠の中に入るようにしてください。カメラを閉じて番号を手入力することもできます。',scanStarting:'カメラを起動しています…',scanDenied:'カメラの使用が許可されていません。ブラウザの設定でカメラを許可するか、バーコード番号を手入力してください。',scanError:'この端末ではカメラを起動できませんでした。バーコード番号を手入力できます。',close:'閉じる',storageWarn:'この端末にお気に入りと言語を保存できませんでした。このセッションのみ有効です。検索と読み取りは通常どおり使えます。',freshFilterEmpty:'このセクションには、現在の絞り込みに合うフレッシュ商品がありません。判定を変えるか、絞り込みを解除してください。',freshBadge:'フレッシュ',restoreSearch:code=>`バーコード ${code} の結果に戻る`,
    noImg:'写真なし',brand:'ブランド',category:'分類',store:'店舗',country:'国',barcode:'バーコード',reason:'判定理由',ingredients:'原材料',lastReviewed:'最終確認日',
    tabContact:'🌸 お問い合わせ',tabSupport:'💗 応援する',contactTitle:'🌸 お問い合わせ',contactText:'追加してほしい商品や、情報・ご意見がありましたら、メールでお知らせください。',contactBtn:'メールを送る',supportTitle:'💗 ハラール北海道を応援する',supportText:'このサイトはどなたでも無料で使えます。皆さまのご支援が、商品の追加とサイトの運営に役立ちます。',supportBtn:'PayPalで応援する',supportNote:'ありがとうございます。',
    footer:'北海道のムスリムのためのコミュニティデータベースです。判定は表示原材料に基づきます。配合が変わる場合があるため、購入前に必ずパッケージをご確認ください。'}
@@ -185,8 +187,12 @@ const COUNTRY={'اليابان':['Japan','日本'],'إسبانيا':['Spain','�
  'إيطاليا':['Italy','イタリア'],'ماليزيا':['Malaysia','マレーシア'],'تركيا':['Turkey','トルコ'],'تايلاند':['Thailand','タイ'],'اليونان':['Greece','ギリシャ'],
  'ألمانيا':['Germany','ドイツ'],'ليتوانيا':['Lithuania','リトアニア'],'فرنسا':['France','フランス'],'تايوان':['Taiwan','台湾'],'الإمارات العربية المتحدة':['UAE','アラブ首長国連邦'],'الإمارات':['UAE','アラブ首長国連邦'],
  'هولندا':['Netherlands','オランダ'],'نيوزيلندا':['New Zealand','ニュージーランド'],'البرازيل':['Brazil','ブラジル'],'بلجيكا':['Belgium','ベルギー'],'جنوب أفريقيا':['South Africa','南アフリカ'],'إندونيسيا':['Indonesia','インドネシア'],'كمبوديا':['Cambodia','カンボジア'],'الإكوادور':['Ecuador','エクアドル'],'أستراليا':['Australia','オーストラリア'],'البرتغال':['Portugal','ポルトガル'],'تشيلي':['Chile','チリ'],'المجر':['Hungary','ハンガリー'],'باكستان':['Pakistan','パキスタン'],'التشيك':['Czechia','チェコ'],'كوريا':['Korea','韓国'],'النمسا':['Austria','オーストリア'],'السويد':['Sweden','スウェーデン'],'سنغافورة':['Singapore','シンガポール'],'الفلبين':['Philippines','フィリピン'],'النرويج':['Norway','ノルウェー'],'المكسيك':['Mexico','メキシコ'],'المغرب':['Morocco','モロッコ'],'أوكرانيا':['Ukraine','ウクライナ'],'إستونيا':['Estonia','エストニア'],'كندا':['Canada','カナダ'],'مصر':['Egypt','エジプト']};
-let lang=localStorage.getItem('hh-lang')||'ar';
-let products=[],filtered=[],shown=60,view='all',dataState='loading',emptyState=null,pendingBarcode=null;
+function storageGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function storageSet(k,v){try{localStorage.setItem(k,v);return true;}catch(e){return false;}}
+let storageUnavailable=false;
+let lang=storageGet('hh-lang');
+if(!['ar','en','ja'].includes(lang))lang='ar';
+let products=[],filtered=[],shown=60,view='all',dataState='loading',emptyState=null,pendingBarcode=null,savedBarcode=null;
 const FRESH=[
  {id:'fresh-seicomart-pudding',barcode:'',name:'でっかい！北海道牛乳プリン',name_en:'Big Hokkaido Milk Pudding',name_ar:'بودينغ حليب هوكايدو الكبير',brand:'セイコーマート',category:'',store:'Seicomart',country:'اليابان',verdict:'halal',reason:'كود المتجر: 2303348902233',ingredients:'',price:'248円（税込267.84円）',last_reviewed:'2027-01-01',image:'images/fresh-seicomart-pudding.jpg'},
  {id:'fresh-seicomart-eclair',barcode:'',name:'北海道牛乳のカスタードエクレア',name_en:'Hokkaido Milk Custard Eclair',name_ar:'إكلير كاسترد بحليب هوكايدو',brand:'セイコーマート',category:'',store:'Seicomart',country:'اليابان',verdict:'halal',reason:'',ingredients:'',price:'128円（税込138.24円）',last_reviewed:'2027-01-01',image:'images/fresh-seicomart-eclair.jpg'},
@@ -196,8 +202,21 @@ const FRESH=[
  {id:'fresh-seven-fishburger',barcode:'',name:'たっぷりタルタルソースのフィッシュバーガー',name_en:'Fish Burger with Tartar Sauce',name_ar:'برجر سمك بصوص التارتار',brand:'セブン-イレブン',category:'',store:'Seven Eleven',country:'اليابان',verdict:'halal',reason:'',ingredients:'',price:'248円（税込267.84円）',last_reviewed:'2027-01-01',image:'images/fresh-seven-fishburger.jpg'},
  {id:'fresh-seven-appledanish',barcode:'',name:'７プレミアム りんごデニッシュ ４個入',name_en:'Seven Premium Apple Danish, 4 pieces',name_ar:'دانيش تفاح سفن بريميوم، 4 قطع',brand:'セブンプレミアム',category:'',store:'Seven Eleven',country:'اليابان',verdict:'halal',reason:'',ingredients:'',price:'198円（税込213.84円）',last_reviewed:'2027-01-01',image:'images/fresh-seven-appledanish.jpg'}
 ];
-let favorites=new Set(JSON.parse(localStorage.getItem('hh-favorites')||'[]').map(String));
-function saveFavorites(){localStorage.setItem('hh-favorites',JSON.stringify([...favorites]));updateFavTabs();}
+let favorites=new Set();
+try{
+  const parsed=JSON.parse(storageGet('hh-favorites')||'[]');
+  if(Array.isArray(parsed))favorites=new Set(parsed.filter(x=>typeof x==='string'||typeof x==='number').map(String));
+}catch(e){favorites=new Set();}
+function showStorageNotice(){
+  const el=document.getElementById('storageNotice');
+  if(!el)return;
+  el.style.display=storageUnavailable?'block':'none';
+  if(storageUnavailable)el.textContent=t().storageWarn;
+}
+function saveFavorites(){
+  if(!storageSet('hh-favorites',JSON.stringify([...favorites])))storageUnavailable=true;
+  showStorageNotice();updateFavTabs();
+}
 function favKey(p){return String(p.barcode||p.id||'');}
 function isFav(p){return favorites.has(favKey(p));}
 function toggleFav(p){
@@ -232,6 +251,72 @@ function dispName(p){return lang==='ar'?(p.name_ar||p.name):lang==='en'?(p.name_
 function subName(p){return lang==='ar'?p.name:(p.name!==dispName(p)?p.name:'')}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function normalizeDigits(s){return String(s||'').replace(/[٠-٩۰-۹０-９]/g,ch=>{const c=ch.charCodeAt(0);return String(c>=0xFF10?c-0xFF10:c>=0x06F0?c-0x06F0:c-0x0660);});}
+function normalizeSearch(s){
+  return normalizeDigits(s).toLowerCase()
+    .replace(/[\u064B-\u0652\u0670\u0640]/g,'')
+    .replace(/[إأآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
+    .replace(/ؤ/g,'و').replace(/ئ/g,'ي').trim();
+}
+const REASON_EXACT={
+ 'يحتوي على جيلاتين':['Contains gelatin (ゼラチン)','ゼラチンを含みます'],
+ 'ختم الحلال':['Halal certified (ハラール認証)','ハラール認証あり'],
+ 'عليها ختم حلال':['Halal certified (ハラール認証)','ハラール認証あり'],
+ 'يحتوي على كحول':['Contains alcohol (アルコール)','アルコールを含みます'],
+ 'يحتوي على الكحول':['Contains alcohol (アルコール)','アルコールを含みます'],
+ 'يحتوي على ميرين':['Contains mirin (みりん)','みりんを含みます'],
+ 'يحتوي على الميرين':['Contains mirin (みりん)','みりんを含みます'],
+ 'يحتوي على بقايا الساكي':['Contains sake lees (酒かす)','酒かすを含みます'],
+ 'يحتوي على ساكي الطبخ':['Contains cooking sake (料理酒)','料理酒を含みます'],
+ 'يحتوي على مارجرين من الخنزير':['Contains pork margarine (豚由来マーガリン)','豚由来のマーガリンを含みます'],
+ 'جيلاتين حلال من شركة فيدال':['Halal gelatin from Vidal (ゼラチン)','Vidal社のハラールゼラチン'],
+ 'الشورتنج والمارجرين نباتي على الأرجح':['Shortening and margarine are probably plant-based (ショートニング・マーガリン)','ショートニングとマーガリンはおそらく植物性です'],
+ 'الشورتنج مخلوط المصدر، تأكدنا من الشركة':['Shortening is mixed-source, confirmed with the company (ショートニング)','ショートニングは混合原料です（会社に確認済み）'],
+ 'المارجرين والشورتنج مخلوط المصدر، تأكدنا من الشركة':['Margarine and shortening are mixed-source, confirmed with the company (マーガリン・ショートニング)','マーガリンとショートニングは混合原料です（会社に確認済み）'],
+ 'الشورتنج من لوت حلال':['Lotte shortening is halal (ショートニング)','ロッテ社のショートニングはハラールです'],
+ 'الشورتنج والمارجرين من لوت حلال':['Lotte shortening and margarine are halal (ショートニング・マーガリン)','ロッテ社のショートニングとマーガリンはハラールです'],
+ 'المارجرين من لوت حلال':['Lotte margarine is halal (マーガリン)','ロッテ社のマーガリンはハラールです'],
+ 'المارجرين نباتي':['Margarine is plant-based (マーガリン)','マーガリンは植物性です'],
+ 'يحتوي على مشروب كحولي قبل الخط المائل في المكونات':['Contains an alcoholic drink listed before the slash in the ingredients (洋酒)','原材料の斜線より前に洋酒を含みます']
+};
+const REASON_TERMS=[
+ ['غير المذبوح على الطريقة الإسلامية','not slaughtered according to Islamic rules','イスラム式に屠畜されていない'],
+ ['غير مذبوح على الطريقة الإسلامية','not slaughtered according to Islamic rules','イスラム式に屠畜されていない'],
+ ['غير المذبوح','not halal-slaughtered','ハラール屠畜ではない'],
+ ['غير مذبوح','not halal-slaughtered','ハラール屠畜ではない'],
+ ['يحتوي على','Contains','含みます：'],
+ ['مستخلص','extract','エキス'],
+ ['جيلاتين','gelatin (ゼラチン)','ゼラチン'],
+ ['ميرين','mirin (みりん)','みりん'],
+ ['كحول','alcohol (アルコール)','アルコール'],
+ ['مارجرين','margarine (マーガリン)','マーガリン'],
+ ['شورتنج','shortening (ショートニング)','ショートニング'],
+ ['لحم الخنزير','pork (豚肉)','豚肉'],
+ ['لحم خنزير','pork (豚肉)','豚肉'],
+ ['دهن الخنزير','pork fat (豚脂)','豚脂'],
+ ['دهن خنزير','pork fat (豚脂)','豚脂'],
+ ['خنزير','pork (豚肉)','豚肉'],
+ ['لحم الدجاج','chicken (鶏肉)','鶏肉'],
+ ['لحم دجاج','chicken (鶏肉)','鶏肉'],
+ ['دجاج','chicken (鶏肉)','鶏肉'],
+ ['لحم البقر','beef (牛肉)','牛肉'],
+ ['لحم بقري','beef (牛肉)','牛肉'],
+ ['بقري','beef (牛肉)','牛肉'],
+ ['مرق','broth','スープ'],
+ ['دهن','fat','脂肪'],
+ ['لحم','meat (肉)','肉'],
+ ['نباتي','plant-based (植物性)','植物性'],
+ ['حلال','halal (ハラール)','ハラール']
+];
+function reasonLabel(p){
+  const r=(p&&p.reason||'').trim();
+  if(!r||lang==='ar')return r;
+  if(REASON_EXACT[r])return REASON_EXACT[r][lang==='en'?0:1];
+  let out=r;
+  for(const [ar,en,ja] of REASON_TERMS)out=out.split(ar).join(lang==='en'?en:ja);
+  out=out.replace(/ال(?=[A-Za-z\u3040-\u30ff\u4e00-\u9fff])/g,'');
+  out=out.replace(/ و(?=[^\s])/g,lang==='en'?' and ':'・').replace(/،/g,lang==='en'?', ':'、');
+  return out;
+}
 function barcodeCandidate(raw){const v=normalizeDigits(raw).trim().replace(/[\s\-]/g,'');return /^[0-9]+$/.test(v)&&[8,12,13,14].includes(v.length)?v:null;}
 function checksumValid(code){if(![8,12,13,14].includes(code.length))return false;let sum=0;const data=code.slice(0,-1);for(let i=0;i<data.length;i++){const d=+data[data.length-1-i];sum+=d*(i%2===0?3:1);}return (10-(sum%10))%10===+code[code.length-1];}
 function findBarcode(code){const candidates=[code];if(code.length===12)candidates.push('0'+code);if(code.length===13&&code[0]==='0')candidates.push(code.slice(1));if(code.length===14&&code[0]==='0')candidates.push(code.slice(1));return [...products,...FRESH].find(x=>candidates.includes(String(x.barcode))||candidates.some(c=>(String(x.reason||'').match(/[0-9]{8,14}/g)||[]).includes(c)));}
@@ -259,6 +344,15 @@ function setupFilters(){
   fillSelect('fBrand',uniq('brand'),v=>v,t().allBrands);
   fillSelect('fCountry',uniq('country'),countryLabel,t().allCountries);
 }
+function updateRestoreBar(){
+  const bar=$('restoreBar');
+  if(!bar)return;
+  if(savedBarcode&&view!=='all'){
+    bar.style.display='block';
+    bar.innerHTML='<button type="button" class="btn" id="restoreSearchBtn">'+esc(t().restoreSearch(savedBarcode))+'</button>';
+    $('restoreSearchBtn').onclick=()=>{const code=savedBarcode;savedBarcode=null;view='all';clearFilters();updateFavTabs();updateRestoreBar();$('q').value=code;doSearch();};
+  }else{bar.style.display='none';bar.innerHTML='';}
+}
 function applyLang(){
   document.documentElement.lang=lang;document.documentElement.dir=t().dir;
   $('title').textContent=t().title;$('subtitle').textContent=t().subtitle;
@@ -266,39 +360,45 @@ function applyLang(){
   $('tabContact').textContent=t().tabContact;$('tabSupport').textContent=t().tabSupport;$('contactTitle').textContent=t().contactTitle;$('contactText').textContent=t().contactText;$('contactBtn').textContent=t().contactBtn;$('supportTitle').textContent=t().supportTitle;$('supportText').textContent=t().supportText;$('supportBtn').textContent=t().supportBtn;$('supportNote').textContent=t().supportNote;
   $('scanBtnText').textContent=t().scan;$('scanTitle').textContent=t().scanTitle;$('scanClose').textContent=t().close;$('heroMap').alt=t().mapAlt;updateFavTabs();
   document.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
-  localStorage.setItem('hh-lang',lang);
+  if(!storageSet('hh-lang',lang))storageUnavailable=true;
+  showStorageNotice();updateRestoreBar();
   setupFilters();render();
 }
-function doSearch(){
+function doSearch(opts){
   if(dataState!=='ready'){render();return;}
+  const keepShown=!!(opts&&opts.keepShown);
+  const prevShown=shown;
   const raw=$('q').value;
   const code=barcodeCandidate(raw);
   if(code){showBarcodeResult(code,false);return;}
   emptyState=null;
-  const q=normalizeDigits(raw).trim().toLowerCase();
+  const q=normalizeSearch(raw);
   const v=$('fVerdict').value,c=$('fCategory').value,s=$('fStore').value,b=$('fBrand').value,co=$('fCountry').value;
+  const matchesFilters=p=>
+    (!v||p.verdict===v)&&(!c||p.category===c)&&(!s||(p.store||'').split(',').map(x=>x.trim()).includes(s))&&
+    (!b||p.brand===b)&&(!co||p.country===co);
+  const matchesQuery=(p,specialCategory)=>{
+    if(specialCategory)return p.category===specialCategory;
+    if(!q)return true;
+    const hay=normalizeSearch([p.barcode,p.reason,p.name,p.name_en,p.name_ar,p.brand,p.category,catLabel(p.category),p.store,p.country,countryLabel(p.country),p.category==='علكة ولبان'?'لبان علكة gum ガム':''].join(' '));
+    return hay.includes(q);
+  };
   if(view==='fresh-sei'||view==='fresh-seven'){
     const store=view==='fresh-sei'?'Seicomart':'Seven Eleven';
-    filtered=FRESH.filter(p=>p.store===store&&(!q||[p.name,p.name_en,p.name_ar,p.brand,p.store,p.reason].join(' ').toLowerCase().includes(q)));
-    shown=60;render();return;
+    filtered=FRESH.filter(p=>p.store===store&&matchesFilters(p)&&matchesQuery(p,null));
+    if(!filtered.length&&(v||c||s||b||co))emptyState={type:'freshFilter'};
+    shown=keepShown?Math.max(60,prevShown):60;render();return;
   }
-  const specialCategory=(q==='لبان'||q==='علكة')?'علكة ولبان':(q==='ألبان'?'ألبان':null);
-  const pool=(view==='fav')?[...products,...FRESH]:products;
+  const specialCategory=(q==='لبان'||q==='علكه')?'علكة ولبان':(q==='البان'?'ألبان':null);
+  /* Fresh items join general text search (marked fresh on the card) but not
+     the default all-products browse, so the main count stays the barcode
+     catalogue. */
+  const pool=(view==='fav'||q)?[...products,...FRESH]:products;
   filtered=pool.filter(p=>{
     if(view==='fav'&&!isFav(p))return false;
-    if(v&&p.verdict!==v)return false;
-    if(c&&p.category!==c)return false;
-    if(s&&!(p.store||'').split(',').map(x=>x.trim()).includes(s))return false;
-    if(b&&p.brand!==b)return false;
-    if(co&&p.country!==co)return false;
-    if(specialCategory)return p.category===specialCategory;
-    if(q){
-      const hay=[p.barcode,p.reason,p.name,p.name_en,p.name_ar,p.brand,p.category,catLabel(p.category),p.store,p.country,countryLabel(p.country),p.category==='علكة ولبان'?'لبان علكة gum ガム':''].join(' ').toLowerCase();
-      if(!hay.includes(q))return false;
-    }
-    return true;
+    return matchesFilters(p)&&matchesQuery(p,specialCategory);
   });
-  shown=60;render();
+  shown=keepShown?Math.max(60,prevShown):60;render();
 }
 function render(){
   if(dataState==='loading'){$('count').textContent=t().loading;$('grid').innerHTML='';$('empty').textContent=t().loading;$('empty').style.display='block';$('more').style.display='none';return;}
@@ -312,7 +412,7 @@ function render(){
      <div class="body">
        <div class="name">${esc(dispName(p))}</div>
        ${subName(p)?`<div class="sub">${esc(subName(p))}</div>`:''}
-       <div class="sub">${esc(p.brand)}${p.category?' · '+esc(catLabel(p.category)):''}${p.price?' · '+esc(p.price):''}</div>
+       <div class="sub">${esc(p.brand)}${p.category?' · '+esc(catLabel(p.category)):''}${p.price?' · '+esc(p.price):''}${String(p.id||'').startsWith('fresh-')?' · '+esc(t().freshBadge):''}</div>
        ${p.last_reviewed?`<div class="sub">${esc(t().lastReviewed)}: ${esc(p.last_reviewed)}</div>`:''}
        <span class="badge ${esc(p.verdict)}">${esc(t()[p.verdict]||p.verdict)}</span>
      </div>
@@ -323,6 +423,8 @@ function render(){
     if(emptyState&&emptyState.type==='notFound'){
       const href='mailto:habiba.japan2025@gmail.com?subject='+encodeURIComponent(t().mailSubject(emptyState.code))+'&body='+encodeURIComponent(t().mailBody(emptyState.code));
       $('empty').innerHTML=esc(t().notFound(emptyState.code))+'<br><a class="btn" href="'+esc(href)+'">'+esc(t().sendProduct)+'</a>';
+    }else if(emptyState&&emptyState.type==='freshFilter'){
+      $('empty').textContent=t().freshFilterEmpty;
     }else if(emptyState&&emptyState.type==='invalid'){
       $('empty').textContent=t().invalidBarcode(emptyState.code);
     }else{
@@ -334,11 +436,11 @@ function render(){
   document.querySelectorAll('.card .favbtn').forEach(btn=>btn.onclick=e=>{
     e.stopPropagation();
     const p=[...products,...FRESH].find(x=>favKey(x)===btn.dataset.barcode);
-    if(p){toggleFav(p);doSearch();}
+    if(p){toggleFav(p);doSearch({keepShown:true});}
   });
 }
 function openDetail(p){
-  const rows=[[t().brand,p.brand],[t().category,p.category?catLabel(p.category):''],[t().store,p.store],[t().country,countryLabel(p.country)],[t().price,p.price],[t().barcode,p.barcode],[t().lastReviewed,p.last_reviewed],[t().reason,p.reason]]
+  const rows=[[t().brand,p.brand],[t().category,p.category?catLabel(p.category):''],[t().store,p.store],[t().country,countryLabel(p.country)],[t().price,p.price],[t().barcode,p.barcode],[t().lastReviewed,p.last_reviewed],[t().reason,reasonLabel(p)]]
     .filter(r=>r[1]).map(r=>`<div class="row"><b>${esc(r[0])}:</b> ${esc(r[1])}</div>`).join('');
   $('sheet').innerHTML=`
     <button class="close" onclick="document.getElementById('modal').classList.remove('open')">✕</button>
@@ -350,7 +452,7 @@ function openDetail(p){
     ${p.ingredients?`<div class="row"><b>${esc(t().ingredients)}:</b></div><div class="ing" dir="auto">${esc(p.ingredients)}</div>`:''}`;
   $('modal').classList.add('open');
   const fb=$('sheet').querySelector('.favbtn');
-  if(fb)fb.onclick=()=>{toggleFav(p);openDetail(p);doSearch();};
+  if(fb)fb.onclick=()=>{toggleFav(p);openDetail(p);doSearch({keepShown:true});};
 }
 $('modal').onclick=e=>{if(e.target.id==='modal')$('modal').classList.remove('open')};
 document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;applyLang();});
@@ -359,8 +461,14 @@ $('q').oninput=doSearch;
 $('go').onclick=doSearch;
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch()});
 $('more').onclick=()=>{shown+=60;render();};
-function setView(v){view=v;updateFavTabs();doSearch();}
-$('tabAll').onclick=()=>{$('q').value='';clearFilters();emptyState=null;setView('all');};
+function setView(v){
+  if(v!=='all'){
+    const code=barcodeCandidate($('q').value);
+    if(code){savedBarcode=code;$('q').value='';emptyState=null;}
+  }
+  view=v;updateFavTabs();updateRestoreBar();doSearch();
+}
+$('tabAll').onclick=()=>{$('q').value='';savedBarcode=null;clearFilters();emptyState=null;setView('all');};
 $('tabFav').onclick=()=>setView('fav');
 $('tabFreshSei').onclick=()=>setView('fresh-sei');
 $('tabFreshSeven').onclick=()=>setView('fresh-seven');
@@ -499,11 +607,23 @@ async function startNativeScan(video,gen){
   if(!formats.length)throw new Error('no formats');
   const detector=new BarcodeDetector({formats});
   await openCamera(video,gen);
+  let attempt=0;
   const tick=async()=>{
     if(!scanning||gen!==scanGen)return;
     try{
-      const codes=await detector.detect(video);
-      if(codes&&codes.length&&onScanResult(codes[0].rawValue,'native'))return;
+      if(video.readyState>=2&&video.videoWidth){
+        /* Alternate genuinely different views — full frame, guide crop,
+           rotated visible frame — so the 8-digit rule (3 reads from at
+           least 2 views) can actually be satisfied on this path, without
+           weakening the partial-read protection. */
+        const mode=attempt%3;
+        attempt++;
+        let target=video,source='native-full';
+        if(mode===1){target=drawRegion(video,guideCropRect(video),1280);source='native-crop';}
+        else if(mode===2){target=drawRegion(video,visibleRect(video),960,true);source='native-rotated';}
+        const codes=await detector.detect(target);
+        if(codes&&codes.length&&onScanResult(codes[0].rawValue,source))return;
+      }
     }catch(e){}
     if(scanning&&gen===scanGen)scanTimer=setTimeout(tick,100);
   };
@@ -596,7 +716,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&scanning)c
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('modal').classList.remove('open');if(scanning||$('scanModal').classList.contains('open'))closeScan();}});
 
 applyLang();
-fetch('products.json').then(r=>{if(!r.ok)throw new Error('load');return r.json();}).then(data=>{products=data;filtered=data;dataState='ready';applyLang();if(pendingBarcode)lookupBarcode(pendingBarcode);else if($('q').value.trim())doSearch();})
+fetch('products.json').then(r=>{if(!r.ok)throw new Error('load');return r.json();}).then(data=>{products=data;filtered=[];dataState='ready';applyLang();if(pendingBarcode)lookupBarcode(pendingBarcode);else doSearch();})
  .catch(()=>{dataState='error';applyLang();});
 </script>
 </body>
