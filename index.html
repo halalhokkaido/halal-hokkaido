@@ -202,7 +202,7 @@ const CAT={ 'حلويات وشوكولاتة':['Sweets & Chocolate','お菓子�
  'مشروبات':['Drinks','飲料'],'مخبوزات':['Bakery','パン'],'آيس كريم':['Ice Cream','アイスクリーム'],'بهارات وتوابل':['Spices','スパイス・調味料'],
  'عجائن':['Noodles & Pasta','麺類'],'أكل جاهز':['Ready Meals','惣菜・レトルト'],'صلصات':['Sauces','ソース・調味料'],'مجمدات':['Frozen','冷凍食品'],
  'معلبات':['Canned Food','缶詰'],'أرز وحبوب':['Rice & Grains','米・穀物'],'عسل ومربيات':['Honey & Jam','はちみつ・ジャム'],'زيوت':['Oils','油'],
- 'لبن أطفال':['Baby Formula','育児用ミルク'],'فيتامينات ومكملات':['Vitamins & Supplements','ビタミン・サプリメント'],'مخللات':['Pickles','漬物'],'علكة ولبان':['Gum','ガム'],'أسماك ومأكولات بحرية':['Fish & Seafood','魚介類'],'خضروات':['Vegetables','野菜'],'مكسرات وفواكه مجففة':['Nuts & Dried Fruit','ナッツ・ドライフルーツ'],'أكل أطفال':['Baby Food','ベビーフード']};
+ 'لبن أطفال':['Baby Formula','育児用ミルク'],'فيتامينات ومكملات':['Vitamins & Supplements','ビタミン・サプリメント'],'مخللات':['Pickles','漬物'],'علكة ولبان':['Gum','ガム'],'أسماك ومأكولات بحرية':['Fish & Seafood','魚介類'],'خضروات':['Vegetables','野菜'],'مكسرات وفواكه مجففة':['Nuts & Dried Fruit','ナッツ・ドライフルーツ'],'أكل أطفال':['Baby Food','ベビーフード'],'هدايا هوكايدو':['Hokkaido Gifts','北海道のお土産']};
 const COUNTRY={'اليابان':['Japan','日本'],'إسبانيا':['Spain','スペイン'],'أمريكا':['USA','アメリカ'],'الصين':['China','中国'],'فيتنام':['Vietnam','ベトナム'],
  'الهند':['India','インド'],'الدنمارك':['Denmark','デンマーク'],'كوريا الجنوبية':['South Korea','韓国'],'سريلانكا':['Sri Lanka','スリランカ'],
  'إيطاليا':['Italy','イタリア'],'ماليزيا':['Malaysia','マレーシア'],'تركيا':['Turkey','トルコ'],'تايلاند':['Thailand','タイ'],'اليونان':['Greece','ギリシャ'],
@@ -361,7 +361,7 @@ function fillSelect(id,values,labelFn,allLabel){
 function setupFilters(){
   fillSelect('fVerdict',['halal','haram','doubtful'],v=>t()[v],t().allVerdicts);
   const uniq=k=>[...new Set(products.map(p=>p[k]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ar'));
-  fillSelect('fCategory',uniq('category'),catLabel,t().allCategories);
+  fillSelect('fCategory',[...new Set(products.flatMap(p=>[p.category,...(p.tags||[])]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ar')),catLabel,t().allCategories);
   const stores=[...new Set(products.flatMap(p=>p.store.split(',').map(s=>s.trim())).filter(Boolean))].sort();
   fillSelect('fStore',stores,v=>v,t().allStores);
   fillSelect('fBrand',uniq('brand'),v=>v,t().allBrands);
@@ -398,12 +398,12 @@ function doSearch(opts){
   const q=normalizeSearch(raw);
   const v=$('fVerdict').value,c=$('fCategory').value,s=$('fStore').value,b=$('fBrand').value,co=$('fCountry').value;
   const matchesFilters=p=>
-    (!v||p.verdict===v)&&(!c||p.category===c)&&(!s||(p.store||'').split(',').map(x=>x.trim()).includes(s))&&
+    (!v||p.verdict===v)&&(!c||p.category===c||(p.tags||[]).includes(c))&&(!s||(p.store||'').split(',').map(x=>x.trim()).includes(s))&&
     (!b||p.brand===b)&&(!co||p.country===co);
   const matchesQuery=(p,specialCategory)=>{
     if(specialCategory)return p.category===specialCategory;
     if(!q)return true;
-    const hay=normalizeSearch([p.barcode,p.reason,p.name,p.name_en,p.name_ar,p.brand,p.category,catLabel(p.category),p.store,p.country,countryLabel(p.country),p.category==='علكة ولبان'?'لبان علكة gum ガム':''].join(' '));
+    const hay=normalizeSearch([p.barcode,p.reason,p.name,p.name_en,p.name_ar,p.brand,p.category,catLabel(p.category),(p.tags||[]).join(' '),(p.tags||[]).map(catLabel).join(' '),p.store,p.country,countryLabel(p.country),p.category==='علكة ولبان'?'لبان علكة gum ガム':''].join(' '));
     return hay.includes(q);
   };
   if(view==='fresh-sei'||view==='fresh-seven'){
@@ -435,7 +435,7 @@ function render(){
      <div class="body">
        <div class="name">${esc(dispName(p))}</div>
        ${subName(p)?`<div class="sub">${esc(subName(p))}</div>`:''}
-       <div class="sub">${esc(p.brand)}${p.category?' · '+esc(catLabel(p.category)):''}${p.price?' · '+esc(p.price):''}${String(p.id||'').startsWith('fresh-')?' · '+esc(t().freshBadge):''}</div>
+       <div class="sub">${esc(p.brand)}${p.category?' · '+esc(catLabel(p.category)):''}${(p.tags||[]).map(tag=>' · '+esc(catLabel(tag))).join('')}${p.price?' · '+esc(p.price):''}${String(p.id||'').startsWith('fresh-')?' · '+esc(t().freshBadge):''}</div>
        ${p.last_reviewed?`<div class="sub">${esc(t().lastReviewed)}: ${esc(p.last_reviewed)}</div>`:''}
        <span class="badge ${esc(p.verdict)}">${esc(t()[p.verdict]||p.verdict)}</span>
      </div>
@@ -463,7 +463,7 @@ function render(){
   });
 }
 function openDetail(p){
-  const rows=[[t().brand,p.brand],[t().category,p.category?catLabel(p.category):''],[t().store,p.store],[t().country,countryLabel(p.country)],[t().price,p.price],[t().barcode,p.barcode],[t().lastReviewed,p.last_reviewed],[t().reason,reasonLabel(p)]]
+  const rows=[[t().brand,p.brand],[t().category,[p.category,...(p.tags||[])].filter(Boolean).map(catLabel).join(' · ')],[t().store,p.store],[t().country,countryLabel(p.country)],[t().price,p.price],[t().barcode,p.barcode],[t().lastReviewed,p.last_reviewed],[t().reason,reasonLabel(p)]]
     .filter(r=>r[1]).map(r=>`<div class="row"><b>${esc(r[0])}:</b> ${esc(r[1])}</div>`).join('');
   $('sheet').innerHTML=`
     <button class="close" onclick="document.getElementById('modal').classList.remove('open')">✕</button>
