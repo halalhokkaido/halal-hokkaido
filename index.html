@@ -178,7 +178,7 @@ const CAT={ 'حلويات وشوكولاتة':['Sweets & Chocolate','お菓子�
  'مشروبات':['Drinks','飲料'],'مخبوزات':['Bakery','パン'],'آيس كريم':['Ice Cream','アイスクリーム'],'بهارات وتوابل':['Spices','スパイス・調味料'],
  'عجائن':['Noodles & Pasta','麺類'],'أكل جاهز':['Ready Meals','惣菜・レトルト'],'صلصات':['Sauces','ソース・調味料'],'مجمدات':['Frozen','冷凍食品'],
  'معلبات':['Canned Food','缶詰'],'أرز وحبوب':['Rice & Grains','米・穀物'],'عسل ومربيات':['Honey & Jam','はちみつ・ジャム'],'زيوت':['Oils','油'],
- 'لبن أطفال':['Baby Formula','育児用ミルク'],'فيتامينات ومكملات':['Vitamins & Supplements','ビタミン・サプリメント'],'مخللات':['Pickles','漬物']};
+ 'لبن أطفال':['Baby Formula','育児用ミルク'],'فيتامينات ومكملات':['Vitamins & Supplements','ビタミン・サプリメント'],'مخللات':['Pickles','漬物'],'علكة ولبان':['Gum','ガム'],'أسماك ومأكولات بحرية':['Fish & Seafood','魚介類'],'خضروات':['Vegetables','野菜'],'مكسرات وفواكه مجففة':['Nuts & Dried Fruit','ナッツ・ドライフルーツ'],'أكل أطفال':['Baby Food','ベビーフード']};
 const COUNTRY={'اليابان':['Japan','日本'],'إسبانيا':['Spain','スペイン'],'أمريكا':['USA','アメリカ'],'الصين':['China','中国'],'فيتنام':['Vietnam','ベトナム'],
  'الهند':['India','インド'],'الدنمارك':['Denmark','デンマーク'],'كوريا الجنوبية':['South Korea','韓国'],'سريلانكا':['Sri Lanka','スリランカ'],
  'إيطاليا':['Italy','イタリア'],'ماليزيا':['Malaysia','マレーシア'],'تركيا':['Turkey','トルコ'],'تايلاند':['Thailand','タイ'],'اليونان':['Greece','ギリシャ'],
@@ -271,7 +271,7 @@ function doSearch(){
     if(b&&p.brand!==b)return false;
     if(co&&p.country!==co)return false;
     if(q){
-      const hay=[p.barcode,p.reason,p.name,p.name_en,p.name_ar,p.brand,p.category,catLabel(p.category),p.store,p.country,countryLabel(p.country)].join(' ').toLowerCase();
+      const hay=[p.barcode,p.reason,p.name,p.name_en,p.name_ar,p.brand,p.category,catLabel(p.category),p.store,p.country,countryLabel(p.country),p.category==='علكة ولبان'?'لبان علكة gum ガム':''].join(' ').toLowerCase();
       if(!hay.includes(q))return false;
     }
     return true;
