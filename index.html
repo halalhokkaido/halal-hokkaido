@@ -12,28 +12,38 @@
 :root{--pink:#e75480;--pink-dark:#c73e6d;--bg:#fff7fa;--card:#fff;--text:#33202a;--muted:#8a6b78;--border:#f3d3df;--green:#1e8e4f;--red:#c0392b;--amber:#b7791f}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text)}
-header{background:linear-gradient(135deg,var(--pink),var(--pink-dark));color:#fff;padding:22px 16px 18px;text-align:center}
-header h1{margin:0;font-size:30px}
-header p{margin:6px 0 0;opacity:.92;font-size:14px}
-.langs{margin-top:12px;display:flex;gap:8px;justify-content:center}
-.langs button{border:2px solid #fff;background:transparent;color:#fff;border-radius:999px;padding:5px 16px;font-size:14px;cursor:pointer}
+header{background:linear-gradient(135deg,var(--pink),var(--pink-dark));color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.headText{text-align:start}
+header h1{cursor:pointer}
+header h1{margin:0;font-size:24px;line-height:1.2}
+header p{margin:2px 0 0;opacity:.92;font-size:12.5px}
+.langs{display:flex;gap:6px;justify-content:center}
+.langs button{border:2px solid #fff;background:transparent;color:#fff;border-radius:999px;padding:4px 12px;font-size:13px;cursor:pointer}
 .langs button.active{background:#fff;color:var(--pink-dark);font-weight:700}
-main{max-width:1100px;margin:0 auto;padding:16px 12px 40px}
+main{max-width:1100px;margin:0 auto;padding:12px 12px 40px}
 .searchbox{display:flex;gap:8px;margin-bottom:10px}
-.searchbox input{flex:1;padding:13px 14px;border:2px solid var(--border);border-radius:14px;font-size:16px;background:#fff;min-width:0}
+.searchbox input{flex:1;padding:14px;border:2px solid var(--pink);border-radius:16px;font-size:16px;background:#fff;min-width:0}
 .searchbox button{background:var(--pink);color:#fff;border:0;border-radius:14px;padding:0 20px;font-size:16px;cursor:pointer}
-.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px}
+.filters{display:none;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px;background:#fff;border:2px solid var(--border);border-radius:16px;padding:10px}
+.filters.open{display:grid}
 .filters select{padding:11px;border:2px solid var(--border);border-radius:12px;background:#fff;font-size:15px;width:100%}
 .count{color:var(--muted);margin:4px 2px 12px;font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 @media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:1000px){.grid{grid-template-columns:repeat(4,1fr)}}
 .card{position:relative;background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
-.heroMap{display:block;width:min(300px,72vw);margin:0 auto 10px;border-radius:20px;background:#fff;box-shadow:0 6px 22px rgba(120,20,60,.28)}
-.favbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.heroMap{display:block;width:56px;height:56px;object-fit:cover;border-radius:14px;background:#fff;box-shadow:0 4px 14px rgba(120,20,60,.28)}
+.favbar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px}
+.freshWrap{position:relative}
+.freshMenu{position:absolute;top:calc(100% + 6px);inset-inline-end:0;z-index:6;display:none;min-width:200px;background:#fff;border:2px solid var(--border);border-radius:14px;box-shadow:0 10px 28px rgba(120,20,60,.22);padding:6px}
+.freshMenu.open{display:block}
+.freshMenu button{display:block;width:100%;text-align:start;border:0;background:transparent;color:var(--pink-dark);border-radius:10px;padding:11px 12px;font-size:15px;font-weight:700;cursor:pointer}
+.freshMenu button.active{background:var(--pink);color:#fff}
 .freshNotice{background:#fff3e0;border:2px solid #f0c98a;color:#7a4a12;border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:14px;line-height:1.7}
-.favbar button{flex:1 1 42%;padding:12px;border:2px solid var(--border);border-radius:14px;background:#fff;color:var(--pink-dark);font-size:16px;font-weight:700;cursor:pointer}
-.favbar button.active{background:var(--pink);border-color:var(--pink);color:#fff}
+.favbar>button,.favbar .freshWrap>button{width:100%;padding:11px 6px;border:2px solid var(--border);border-radius:14px;background:#fff;color:var(--pink-dark);font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap}
+.favbar .filterCount{display:inline-block;min-width:22px;border-radius:999px;background:var(--pink);color:#fff;padding:1px 6px;font-size:12px;vertical-align:middle}
+.favbar>button.active,.favbar .freshWrap>button.active{background:var(--pink);border-color:var(--pink);color:#fff}
+.favbar>button.active .filterCount{background:#fff;color:var(--pink-dark)}
 .favbtn{position:absolute;top:8px;inset-inline-end:8px;z-index:2;width:42px;height:42px;border:0;border-radius:999px;background:rgba(255,255,255,.94);color:var(--pink-dark);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 10px rgba(120,20,60,.25);padding:0}
 .favbtn svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
 .favbtn.active{background:var(--pink);color:#fff}
@@ -71,7 +81,7 @@ main{max-width:1100px;margin:0 auto;padding:16px 12px 40px}
 .contact .note{font-size:13px;margin-top:10px}
 .contact hr{border:0;border-top:1px solid var(--border);margin:22px auto;max-width:420px}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 30px;line-height:1.7}
-.scanbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:linear-gradient(135deg,var(--pink),var(--pink-dark));color:#fff;border:0;border-radius:16px;padding:16px;font-size:18px;font-weight:700;cursor:pointer;margin-bottom:12px;box-shadow:0 4px 14px rgba(199,62,109,.35)}
+.scanbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:linear-gradient(135deg,var(--pink),var(--pink-dark));color:#fff;border:0;border-radius:16px;padding:15px;font-size:18px;font-weight:700;cursor:pointer;margin-bottom:10px;box-shadow:0 4px 14px rgba(199,62,109,.35)}
 .scanbtn svg{flex:none}
 .scanwrap{position:relative;background:#000;border-radius:16px;overflow:hidden;aspect-ratio:3/4;max-height:62vh;margin:0 auto;width:100%}
 .scanwrap video{width:100%;height:100%;object-fit:cover;display:block}
@@ -83,8 +93,10 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 30px;l
 <body>
 <header>
   <img class="heroMap" id="heroMap" src="hokkaido-sakura.jpg" alt="خريطة هوكايدو الزهرية بأزهار الساكورا">
-  <h1 id="title">حلال هوكايدو</h1>
-  <p id="subtitle">تحقق من المنتجات في متاجر هوكايدو قبل الشراء</p>
+  <div class="headText">
+    <h1 id="title">حلال هوكايدو</h1>
+    <p id="subtitle">تحقق من المنتجات في متاجر هوكايدو قبل الشراء</p>
+  </div>
   <div class="langs">
     <button data-lang="ar" class="active">العربية</button>
     <button data-lang="en">English</button>
@@ -101,17 +113,20 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 30px;l
     <span id="scanBtnText">امسح الباركود بالكاميرا</span>
   </button>
   <div class="favbar">
-    <button id="tabAll" class="active">كل المنتجات</button>
+    <button id="filterBtn" aria-expanded="false" aria-controls="filtersPanel">تصفية ⌄</button>
     <button id="tabFav">المفضلة (0)</button>
-    <button id="tabFreshSei">طازج سيكومارت</button>
-    <button id="tabFreshSeven">طازج سفن إليفن</button>
-    <button id="tabContact">🌸 تواصل معنا</button>
-    <button id="tabSupport">💗 ادعم</button>
+    <div class="freshWrap">
+      <button id="tabFresh" aria-expanded="false" aria-haspopup="true">الطازج ⌄</button>
+      <div class="freshMenu" id="freshMenu">
+        <button id="tabFreshSei">طازج سيكومارت</button>
+        <button id="tabFreshSeven">طازج سفن إليفن</button>
+      </div>
+    </div>
   </div>
   <div class="freshNotice" id="freshNotice" style="display:none"></div>
   <div class="freshNotice" id="storageNotice" style="display:none"></div>
   <div class="freshNotice" id="restoreBar" style="display:none"></div>
-  <div class="filters">
+  <div class="filters" id="filtersPanel">
     <select id="fVerdict"></select>
     <select id="fCategory"></select>
     <select id="fStore"></select>
@@ -158,21 +173,21 @@ const I18N={
  ar:{dir:'rtl',title:'حلال هوكايدو',subtitle:'تحقق من المنتجات في متاجر هوكايدو قبل الشراء',search:'ابحث بالاسم أو أدخل رقم الباركود',go:'بحث',
    allVerdicts:'كل الأحكام',allCategories:'كل التصنيفات',allStores:'كل المتاجر',allBrands:'كل الماركات',allCountries:'كل الدول',
    halal:'حلال',haram:'غير حلال',doubtful:'مشتبه فيه',results:n=>`النتائج: ${n} منتج`,more:'عرض المزيد',
-   empty:'لا توجد نتائج مطابقة. جرّب كلمة أخرى أو امسح التصفية.',allProducts:'كل المنتجات',favorites:'المفضلة',favEmpty:'لا توجد منتجات في المفضلة بعد. اضغط القلب على أي منتج لحفظه هنا على جهازك.',addFav:'حفظ في المفضلة',removeFav:'إزالة من المفضلة',freshSei:'طازج سيكومارت',freshSeven:'طازج سفن إليفن',price:'السعر',freshNotice:'منتجات طازجة من غير باركود ثابت، تُعرف بالصورة والاسم. مكونات المنتجات الطازجة قد تتغير، فتحقق من العبوة قبل الشراء.',mapAlt:'خريطة هوكايدو الزهرية بأزهار الساكورا',notFound:code=>`هذا المنتج غير مسجل بعد (الباركود: ${code}). هذا لا يعني أنه غير حلال؛ لم نتحقق منه بعد. تأكد من الرقم، أو ابحث بالاسم، أو أرسل لنا صورة المنتج والباركود لإضافته.`,invalidBarcode:code=>`يبدو أن رقم الباركود غير صحيح (${code}). تأكد من كل الأرقام وحاول مرة أخرى، أو امسحه بالكاميرا.`,sendProduct:'أرسل هذا المنتج لإضافته',mailSubject:code=>`طلب إضافة منتج - باركود ${code}`,mailBody:code=>`السلام عليكم،\nأريد إضافة منتج غير مسجل.\nالباركود: ${code}\nاسم المنتج:\nالمتجر:\nسأرفق صورة المنتج والباركود.\nشكرًا لكم.`,loading:'جارٍ تحميل المنتجات…',loadError:'تعذّر تحميل بيانات المنتجات. تحقق من الاتصال وحاول مرة أخرى.',retry:'إعادة المحاولة',scanInvalid:'هذا الرمز ليس رقم باركود. وجّه الكاميرا نحو باركود المنتج.',scan:'امسح الباركود بالكاميرا',scanTitle:'مسح الباركود',scanHint:'وجّه الكاميرا نحو الباركود حتى يظهر الحكم.',scanChecking:'تمت قراءة رقم، جارٍ التحقق… ثبّت الهاتف لحظة.',scanTips:'لم يُقرأ الباركود بعد. قرّب الهاتف قليلًا أو أبعده، وحسّن الإضاءة، وثبّت يدك، وتأكد أن الباركود كامل داخل الإطار. يمكنك أيضًا إغلاق الكاميرا وإدخال الرقم يدويًا.',scanStarting:'جارٍ تشغيل الكاميرا…',scanDenied:'لم يتم السماح باستخدام الكاميرا. اسمح بالكاميرا من إعدادات المتصفح، أو أدخل رقم الباركود يدويًا.',scanError:'تعذّر تشغيل الكاميرا على هذا الجهاز. يمكنك إدخال رقم الباركود يدويًا.',close:'إغلاق',storageWarn:'تعذّر حفظ المفضلة واللغة على هذا الجهاز، فستبقى لهذه الجلسة فقط. البحث والمسح يعملان كالمعتاد.',freshFilterEmpty:'لا توجد منتجات طازجة مطابقة للتصفية الحالية في هذا القسم. جرّب تغيير الحكم أو مسح التصفية.',freshBadge:'طازج',restoreSearch:code=>`العودة إلى نتيجة الباركود ${code}`,
+   empty:'لا توجد نتائج مطابقة. جرّب كلمة أخرى أو امسح التصفية.',allProducts:'كل المنتجات',favorites:'المفضلة',filter:'تصفية',fresh:'الطازج',favEmpty:'لا توجد منتجات في المفضلة بعد. اضغط القلب على أي منتج لحفظه هنا على جهازك.',addFav:'حفظ في المفضلة',removeFav:'إزالة من المفضلة',freshSei:'طازج سيكومارت',freshSeven:'طازج سفن إليفن',price:'السعر',freshNotice:'منتجات طازجة من غير باركود ثابت، تُعرف بالصورة والاسم. مكونات المنتجات الطازجة قد تتغير، فتحقق من العبوة قبل الشراء.',mapAlt:'خريطة هوكايدو الزهرية بأزهار الساكورا',notFound:code=>`هذا المنتج غير مسجل بعد (الباركود: ${code}). هذا لا يعني أنه غير حلال؛ لم نتحقق منه بعد. تأكد من الرقم، أو ابحث بالاسم، أو أرسل لنا صورة المنتج والباركود لإضافته.`,invalidBarcode:code=>`يبدو أن رقم الباركود غير صحيح (${code}). تأكد من كل الأرقام وحاول مرة أخرى، أو امسحه بالكاميرا.`,sendProduct:'أرسل هذا المنتج لإضافته',mailSubject:code=>`طلب إضافة منتج - باركود ${code}`,mailBody:code=>`السلام عليكم،\nأريد إضافة منتج غير مسجل.\nالباركود: ${code}\nاسم المنتج:\nالمتجر:\nسأرفق صورة المنتج والباركود.\nشكرًا لكم.`,loading:'جارٍ تحميل المنتجات…',loadError:'تعذّر تحميل بيانات المنتجات. تحقق من الاتصال وحاول مرة أخرى.',retry:'إعادة المحاولة',scanInvalid:'هذا الرمز ليس رقم باركود. وجّه الكاميرا نحو باركود المنتج.',scan:'امسح الباركود بالكاميرا',scanTitle:'مسح الباركود',scanHint:'وجّه الكاميرا نحو الباركود حتى يظهر الحكم.',scanChecking:'تمت قراءة رقم، جارٍ التحقق… ثبّت الهاتف لحظة.',scanTips:'لم يُقرأ الباركود بعد. قرّب الهاتف قليلًا أو أبعده، وحسّن الإضاءة، وثبّت يدك، وتأكد أن الباركود كامل داخل الإطار. يمكنك أيضًا إغلاق الكاميرا وإدخال الرقم يدويًا.',scanStarting:'جارٍ تشغيل الكاميرا…',scanDenied:'لم يتم السماح باستخدام الكاميرا. اسمح بالكاميرا من إعدادات المتصفح، أو أدخل رقم الباركود يدويًا.',scanError:'تعذّر تشغيل الكاميرا على هذا الجهاز. يمكنك إدخال رقم الباركود يدويًا.',close:'إغلاق',storageWarn:'تعذّر حفظ المفضلة واللغة على هذا الجهاز، فستبقى لهذه الجلسة فقط. البحث والمسح يعملان كالمعتاد.',freshFilterEmpty:'لا توجد منتجات طازجة مطابقة للتصفية الحالية في هذا القسم. جرّب تغيير الحكم أو مسح التصفية.',freshBadge:'طازج',restoreSearch:code=>`العودة إلى نتيجة الباركود ${code}`,
    noImg:'لا توجد صورة',brand:'الماركة',category:'التصنيف',store:'المتجر',country:'الدولة',barcode:'الباركود',reason:'سبب الحكم',ingredients:'المكونات',lastReviewed:'آخر مراجعة',
    tabContact:'🌸 تواصل معنا',tabSupport:'💗 ادعم',contactTitle:'🌸 تواصل معنا',contactText:'هل لديك منتج تريد إضافته، أو معلومة أو ملاحظة؟ راسلنا وسنرد عليك.',contactBtn:'إرسال بريد إلكتروني',supportTitle:'💗 ادعم حلال هوكايدو',supportText:'الموقع مجاني للجميع. دعمك يساعدنا على إضافة منتجات أكثر والحفاظ على الموقع.',supportBtn:'الدعم عبر PayPal',supportNote:'جزاكم الله خيرًا.',
    footer:'قاعدة بيانات مجتمعية للمسلمين في هوكايدو. الأحكام مبنية على مراجعة المكونات المعلنة، وقد تتغير تركيبة المنتجات؛ تحقق دائمًا من عبوة المنتج قبل الشراء.'},
  en:{dir:'ltr',title:'Halal Hokkaido',subtitle:'Check products in Hokkaido stores before you buy',search:'Search by name or enter a barcode number',go:'Search',
    allVerdicts:'All verdicts',allCategories:'All categories',allStores:'All stores',allBrands:'All brands',allCountries:'All countries',
    halal:'Halal',haram:'Not halal',doubtful:'Doubtful',results:n=>`Results: ${n} products`,more:'Show more',
-   empty:'No matching results. Try another word or clear the filters.',allProducts:'All products',favorites:'Favorites',favEmpty:'No favorites yet. Tap the heart on any product to save it here on your device.',addFav:'Save to favorites',removeFav:'Remove from favorites',freshSei:'Seicomart Fresh',freshSeven:'Seven-Eleven Fresh',price:'Price',freshNotice:'Fresh items with no fixed barcode, identified by photo and name. Fresh recipes can change, so check the pack before buying.',mapAlt:'Pink map of Hokkaido with cherry blossoms',notFound:code=>`This product is not registered yet (barcode: ${code}). That does not mean it is not halal; we have not checked it yet. Check the number, search by name, or send us a photo of the product and its barcode so we can add it.`,invalidBarcode:code=>`This barcode number looks incorrect (${code}). Check every digit and try again, or scan it with the camera.`,sendProduct:'Send this product to be added',mailSubject:code=>`Product addition request - barcode ${code}`,mailBody:code=>`Hello,\nI would like to add an unregistered product.\nBarcode: ${code}\nProduct name:\nStore:\nI will attach a photo of the product and its barcode.\nThank you.`,loading:'Loading products…',loadError:'Product data could not be loaded. Check your connection and try again.',retry:'Try again',scanInvalid:'This code is not a barcode number. Point the camera at the product barcode.',scan:'Scan barcode with camera',scanTitle:'Scan barcode',scanHint:'Point the camera at the barcode until the verdict appears.',scanChecking:'A number was read — verifying… hold the phone steady for a moment.',scanTips:'The barcode has not been read yet. Move the phone a little closer or farther away, improve the light, hold your hand steady, and make sure the whole barcode is inside the frame. You can also close the camera and type the number.',scanStarting:'Starting camera…',scanDenied:'Camera access was not allowed. Allow the camera in your browser settings, or enter the barcode number manually.',scanError:'The camera could not be started on this device. You can enter the barcode number manually.',close:'Close',storageWarn:'Favorites and language could not be saved on this device, so they will last for this session only. Search and scanning work as usual.',freshFilterEmpty:'No fresh items in this section match the current filters. Try changing the verdict or clearing the filters.',freshBadge:'Fresh',restoreSearch:code=>`Back to barcode result ${code}`,
+   empty:'No matching results. Try another word or clear the filters.',allProducts:'All products',favorites:'Favorites',filter:'Filters',fresh:'Fresh',favEmpty:'No favorites yet. Tap the heart on any product to save it here on your device.',addFav:'Save to favorites',removeFav:'Remove from favorites',freshSei:'Seicomart Fresh',freshSeven:'Seven-Eleven Fresh',price:'Price',freshNotice:'Fresh items with no fixed barcode, identified by photo and name. Fresh recipes can change, so check the pack before buying.',mapAlt:'Pink map of Hokkaido with cherry blossoms',notFound:code=>`This product is not registered yet (barcode: ${code}). That does not mean it is not halal; we have not checked it yet. Check the number, search by name, or send us a photo of the product and its barcode so we can add it.`,invalidBarcode:code=>`This barcode number looks incorrect (${code}). Check every digit and try again, or scan it with the camera.`,sendProduct:'Send this product to be added',mailSubject:code=>`Product addition request - barcode ${code}`,mailBody:code=>`Hello,\nI would like to add an unregistered product.\nBarcode: ${code}\nProduct name:\nStore:\nI will attach a photo of the product and its barcode.\nThank you.`,loading:'Loading products…',loadError:'Product data could not be loaded. Check your connection and try again.',retry:'Try again',scanInvalid:'This code is not a barcode number. Point the camera at the product barcode.',scan:'Scan barcode with camera',scanTitle:'Scan barcode',scanHint:'Point the camera at the barcode until the verdict appears.',scanChecking:'A number was read — verifying… hold the phone steady for a moment.',scanTips:'The barcode has not been read yet. Move the phone a little closer or farther away, improve the light, hold your hand steady, and make sure the whole barcode is inside the frame. You can also close the camera and type the number.',scanStarting:'Starting camera…',scanDenied:'Camera access was not allowed. Allow the camera in your browser settings, or enter the barcode number manually.',scanError:'The camera could not be started on this device. You can enter the barcode number manually.',close:'Close',storageWarn:'Favorites and language could not be saved on this device, so they will last for this session only. Search and scanning work as usual.',freshFilterEmpty:'No fresh items in this section match the current filters. Try changing the verdict or clearing the filters.',freshBadge:'Fresh',restoreSearch:code=>`Back to barcode result ${code}`,
    noImg:'No photo',brand:'Brand',category:'Category',store:'Store',country:'Country',barcode:'Barcode',reason:'Reason',ingredients:'Ingredients',lastReviewed:'Last reviewed',
    tabContact:'🌸 Contact us',tabSupport:'💗 Support',contactTitle:'🌸 Contact us',contactText:'Do you have a product you would like added, or information or a note? Write to us and we will reply.',contactBtn:'Send an email',supportTitle:'💗 Support Halal Hokkaido',supportText:'This site is free for everyone. Your support helps us add more products and keep the site running.',supportBtn:'Support via PayPal',supportNote:'Thank you.',
    footer:'A community database for Muslims in Hokkaido. Verdicts are based on declared ingredients; recipes can change, so always check the pack before buying.'},
  ja:{dir:'ltr',title:'ハラール北海道',subtitle:'北海道のお店で買う前に商品を確認できます',search:'商品名で検索、またはバーコード番号を入力',go:'検索',
    allVerdicts:'すべての判定',allCategories:'すべての分類',allStores:'すべての店舗',allBrands:'すべてのブランド',allCountries:'すべての国',
    halal:'ハラール',haram:'ハラールではない',doubtful:'疑わしい',results:n=>`結果：${n}件`,more:'もっと見る',
-   empty:'該当する商品がありません。別の言葉で検索するか、絞り込みを解除してください。',allProducts:'すべての商品',favorites:'お気に入り',favEmpty:'お気に入りはまだありません。商品のハートを押すと、この端末に保存されます。',addFav:'お気に入りに保存',removeFav:'お気に入りから削除',freshSei:'セイコーマート フレッシュ',freshSeven:'セブン-イレブン フレッシュ',price:'価格',freshNotice:'固定のバーコードがないフレッシュ商品です。写真と名前で確認してください。配合が変わる場合があるため、購入前にパッケージをご確認ください。',mapAlt:'桜のあるピンク色の北海道の地図',notFound:code=>`この商品はまだ登録されていません（バーコード：${code}）。ハラールではないという意味ではなく、まだ確認できていない商品です。番号を確認するか、商品名で検索するか、商品とバーコードの写真を送ってください。追加いたします。`,invalidBarcode:code=>`バーコード番号が正しくないようです（${code}）。すべての数字を確認してもう一度お試しいただくか、カメラで読み取ってください。`,sendProduct:'この商品の追加を依頼する',mailSubject:code=>`商品追加のお願い - バーコード ${code}`,mailBody:code=>`こんにちは。\n未登録の商品の追加をお願いします。\nバーコード：${code}\n商品名：\n店舗：\n商品とバーコードの写真を添付します。\nよろしくお願いいたします。`,loading:'商品を読み込んでいます…',loadError:'商品データを読み込めませんでした。接続を確認してもう一度お試しください。',retry:'もう一度試す',scanInvalid:'これはバーコード番号ではありません。カメラを商品のバーコードに向けてください。',scan:'カメラでバーコードを読み取る',scanTitle:'バーコード読み取り',scanHint:'判定が表示されるまで、カメラをバーコードに向けてください。',scanChecking:'番号を読み取りました。確認中です…少しそのまま持ってください。',scanTips:'まだバーコードを読み取れていません。少し近づけるか離し、明るい場所で手ぶれしないように持ち、バーコード全体が枠の中に入るようにしてください。カメラを閉じて番号を手入力することもできます。',scanStarting:'カメラを起動しています…',scanDenied:'カメラの使用が許可されていません。ブラウザの設定でカメラを許可するか、バーコード番号を手入力してください。',scanError:'この端末ではカメラを起動できませんでした。バーコード番号を手入力できます。',close:'閉じる',storageWarn:'この端末にお気に入りと言語を保存できませんでした。このセッションのみ有効です。検索と読み取りは通常どおり使えます。',freshFilterEmpty:'このセクションには、現在の絞り込みに合うフレッシュ商品がありません。判定を変えるか、絞り込みを解除してください。',freshBadge:'フレッシュ',restoreSearch:code=>`バーコード ${code} の結果に戻る`,
+   empty:'該当する商品がありません。別の言葉で検索するか、絞り込みを解除してください。',allProducts:'すべての商品',favorites:'お気に入り',filter:'絞り込み',fresh:'フレッシュ',favEmpty:'お気に入りはまだありません。商品のハートを押すと、この端末に保存されます。',addFav:'お気に入りに保存',removeFav:'お気に入りから削除',freshSei:'セイコーマート フレッシュ',freshSeven:'セブン-イレブン フレッシュ',price:'価格',freshNotice:'固定のバーコードがないフレッシュ商品です。写真と名前で確認してください。配合が変わる場合があるため、購入前にパッケージをご確認ください。',mapAlt:'桜のあるピンク色の北海道の地図',notFound:code=>`この商品はまだ登録されていません（バーコード：${code}）。ハラールではないという意味ではなく、まだ確認できていない商品です。番号を確認するか、商品名で検索するか、商品とバーコードの写真を送ってください。追加いたします。`,invalidBarcode:code=>`バーコード番号が正しくないようです（${code}）。すべての数字を確認してもう一度お試しいただくか、カメラで読み取ってください。`,sendProduct:'この商品の追加を依頼する',mailSubject:code=>`商品追加のお願い - バーコード ${code}`,mailBody:code=>`こんにちは。\n未登録の商品の追加をお願いします。\nバーコード：${code}\n商品名：\n店舗：\n商品とバーコードの写真を添付します。\nよろしくお願いいたします。`,loading:'商品を読み込んでいます…',loadError:'商品データを読み込めませんでした。接続を確認してもう一度お試しください。',retry:'もう一度試す',scanInvalid:'これはバーコード番号ではありません。カメラを商品のバーコードに向けてください。',scan:'カメラでバーコードを読み取る',scanTitle:'バーコード読み取り',scanHint:'判定が表示されるまで、カメラをバーコードに向けてください。',scanChecking:'番号を読み取りました。確認中です…少しそのまま持ってください。',scanTips:'まだバーコードを読み取れていません。少し近づけるか離し、明るい場所で手ぶれしないように持ち、バーコード全体が枠の中に入るようにしてください。カメラを閉じて番号を手入力することもできます。',scanStarting:'カメラを起動しています…',scanDenied:'カメラの使用が許可されていません。ブラウザの設定でカメラを許可するか、バーコード番号を手入力してください。',scanError:'この端末ではカメラを起動できませんでした。バーコード番号を手入力できます。',close:'閉じる',storageWarn:'この端末にお気に入りと言語を保存できませんでした。このセッションのみ有効です。検索と読み取りは通常どおり使えます。',freshFilterEmpty:'このセクションには、現在の絞り込みに合うフレッシュ商品がありません。判定を変えるか、絞り込みを解除してください。',freshBadge:'フレッシュ',restoreSearch:code=>`バーコード ${code} の結果に戻る`,
    noImg:'写真なし',brand:'ブランド',category:'分類',store:'店舗',country:'国',barcode:'バーコード',reason:'判定理由',ingredients:'原材料',lastReviewed:'最終確認日',
    tabContact:'🌸 お問い合わせ',tabSupport:'💗 応援する',contactTitle:'🌸 お問い合わせ',contactText:'追加してほしい商品や、情報・ご意見がありましたら、メールでお知らせください。',contactBtn:'メールを送る',supportTitle:'💗 ハラール北海道を応援する',supportText:'このサイトはどなたでも無料で使えます。皆さまのご支援が、商品の追加とサイトの運営に役立ちます。',supportBtn:'PayPalで応援する',supportNote:'ありがとうございます。',
    footer:'北海道のムスリムのためのコミュニティデータベースです。判定は表示原材料に基づきます。配合が変わる場合があるため、購入前に必ずパッケージをご確認ください。'}
@@ -230,12 +245,12 @@ function favButton(p,withText){
   return `<button type="button" class="favbtn${active?' active':''}" data-barcode="${esc(favKey(p))}" aria-pressed="${active}" aria-label="${esc(active?t().removeFav:t().addFav)}" title="${esc(active?t().removeFav:t().addFav)}">${heartSvg()}${withText?`<span>${esc(active?t().removeFav:t().addFav)}</span>`:''}</button>`;
 }
 function updateFavTabs(){
-  $('tabAll').textContent=t().allProducts;
   $('tabFav').textContent=`${t().favorites} (${favorites.size})`;
+  $('tabFresh').textContent=t().fresh+' ⌄';
   $('tabFreshSei').textContent=t().freshSei;
   $('tabFreshSeven').textContent=t().freshSeven;
-  $('tabAll').classList.toggle('active',view==='all');
   $('tabFav').classList.toggle('active',view==='fav');
+  $('tabFresh').classList.toggle('active',view==='fresh-sei'||view==='fresh-seven');
   $('tabFreshSei').classList.toggle('active',view==='fresh-sei');
   $('tabFreshSeven').classList.toggle('active',view==='fresh-seven');
   const notice=$('freshNotice');
@@ -321,7 +336,9 @@ function barcodeCandidate(raw){const v=normalizeDigits(raw).trim().replace(/[\s\
 function checksumValid(code){if(![8,12,13,14].includes(code.length))return false;let sum=0;const data=code.slice(0,-1);for(let i=0;i<data.length;i++){const d=+data[data.length-1-i];sum+=d*(i%2===0?3:1);}return (10-(sum%10))%10===+code[code.length-1];}
 function findBarcode(code){const candidates=[code];if(code.length===12)candidates.push('0'+code);if(code.length===13&&code[0]==='0')candidates.push(code.slice(1));if(code.length===14&&code[0]==='0')candidates.push(code.slice(1));return [...products,...FRESH].find(x=>candidates.includes(String(x.barcode))||candidates.some(c=>(String(x.reason||'').match(/[0-9]{8,14}/g)||[]).includes(c)));}
 function imgFallback(el){el.outerHTML='<div class="noimg">'+esc(t().noImg)+'</div>';}
-function clearFilters(){['fVerdict','fCategory','fStore','fBrand','fCountry'].forEach(id=>$(id).value='');}
+function activeFilterCount(){return ['fVerdict','fCategory','fStore','fBrand','fCountry'].filter(id=>$(id).value).length;}
+function updateFilterBtn(){const n=activeFilterCount();$('filterBtn').innerHTML=esc(t().filter)+' ⌄'+(n?' <span class="filterCount">'+n+'</span>':'');$('filterBtn').classList.toggle('active',n>0);}
+function clearFilters(){['fVerdict','fCategory','fStore','fBrand','fCountry'].forEach(id=>$(id).value='');updateFilterBtn();}
 function showBarcodeResult(code,openIt){
   if(dataState!=='ready'){pendingBarcode=code;render();return;}
   pendingBarcode=null;emptyState=null;view='all';clearFilters();updateFavTabs();$('q').value=code;
@@ -357,7 +374,7 @@ function applyLang(){
   document.documentElement.lang=lang;document.documentElement.dir=t().dir;
   $('title').textContent=t().title;$('subtitle').textContent=t().subtitle;
   $('q').placeholder=t().search;$('go').textContent=t().go;$('more').textContent=t().more;$('footer').textContent=t().footer;
-  $('tabContact').textContent=t().tabContact;$('tabSupport').textContent=t().tabSupport;$('contactTitle').textContent=t().contactTitle;$('contactText').textContent=t().contactText;$('contactBtn').textContent=t().contactBtn;$('supportTitle').textContent=t().supportTitle;$('supportText').textContent=t().supportText;$('supportBtn').textContent=t().supportBtn;$('supportNote').textContent=t().supportNote;
+  updateFilterBtn();$('contactTitle').textContent=t().contactTitle;$('contactText').textContent=t().contactText;$('contactBtn').textContent=t().contactBtn;$('supportTitle').textContent=t().supportTitle;$('supportText').textContent=t().supportText;$('supportBtn').textContent=t().supportBtn;$('supportNote').textContent=t().supportNote;
   $('scanBtnText').textContent=t().scan;$('scanTitle').textContent=t().scanTitle;$('scanClose').textContent=t().close;$('heroMap').alt=t().mapAlt;updateFavTabs();
   document.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
   if(!storageSet('hh-lang',lang))storageUnavailable=true;
@@ -456,7 +473,7 @@ function openDetail(p){
 }
 $('modal').onclick=e=>{if(e.target.id==='modal')$('modal').classList.remove('open')};
 document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;applyLang();});
-['fVerdict','fCategory','fStore','fBrand','fCountry'].forEach(id=>$(id).onchange=doSearch);
+['fVerdict','fCategory','fStore','fBrand','fCountry'].forEach(id=>$(id).onchange=()=>{updateFilterBtn();doSearch();});
 $('q').oninput=doSearch;
 $('go').onclick=doSearch;
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch()});
@@ -468,12 +485,13 @@ function setView(v){
   }
   view=v;updateFavTabs();updateRestoreBar();doSearch();
 }
-$('tabAll').onclick=()=>{$('q').value='';savedBarcode=null;clearFilters();emptyState=null;setView('all');};
-$('tabFav').onclick=()=>setView('fav');
-$('tabFreshSei').onclick=()=>setView('fresh-sei');
-$('tabFreshSeven').onclick=()=>setView('fresh-seven');
-$('tabContact').onclick=()=>$('contact').scrollIntoView({behavior:'smooth'});
-$('tabSupport').onclick=()=>$('supportTitle').scrollIntoView({behavior:'smooth'});
+$('title').onclick=()=>{$('q').value='';savedBarcode=null;clearFilters();emptyState=null;setView('all');};
+$('filterBtn').onclick=()=>{const panel=$('filtersPanel');const open=panel.classList.toggle('open');$('filterBtn').setAttribute('aria-expanded',open);};
+$('tabFav').onclick=()=>setView(view==='fav'?'all':'fav');
+$('tabFresh').onclick=e=>{e.stopPropagation();const menu=$('freshMenu');const open=menu.classList.toggle('open');$('tabFresh').setAttribute('aria-expanded',open);};
+document.addEventListener('click',e=>{if(!$('freshMenu').contains(e.target)){$('freshMenu').classList.remove('open');$('tabFresh').setAttribute('aria-expanded','false');}});
+$('tabFreshSei').onclick=()=>{$('freshMenu').classList.remove('open');setView(view==='fresh-sei'?'all':'fresh-sei');};
+$('tabFreshSeven').onclick=()=>{$('freshMenu').classList.remove('open');setView(view==='fresh-seven'?'all':'fresh-seven');};
 /* ---- Barcode camera scanning (native BarcodeDetector on Android/Chrome, ZXing fallback for iPhone Safari) ---- */
 let scanning=false,scanStream=null,scanTimer=null,scanTipTimer=null,scanGen=0,zxingPromise=null,scanCanvas=null;
 let scanPending=null,scanPendingCount=0,scanPendingSources=null,scanPendingAt=0;
@@ -713,7 +731,7 @@ $('scanBtn').onclick=startScan;
 $('scanClose').onclick=closeScan;
 $('scanModal').onclick=e=>{if(e.target.id==='scanModal')closeScan();};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&scanning)closeScan();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('modal').classList.remove('open');if(scanning||$('scanModal').classList.contains('open'))closeScan();}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('freshMenu').classList.remove('open');$('filtersPanel').classList.remove('open');$('modal').classList.remove('open');if(scanning||$('scanModal').classList.contains('open'))closeScan();}});
 
 applyLang();
 fetch('products.json').then(r=>{if(!r.ok)throw new Error('load');return r.json();}).then(data=>{products=data;filtered=[];dataState='ready';applyLang();if(pendingBarcode)lookupBarcode(pendingBarcode);else doSearch();})
