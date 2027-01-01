@@ -258,10 +258,10 @@ function doSearch(){
   const v=$('fVerdict').value,c=$('fCategory').value,s=$('fStore').value,b=$('fBrand').value,co=$('fCountry').value;
   if(view==='fresh-sei'||view==='fresh-seven'){
     const store=view==='fresh-sei'?'Seicomart':'Seven Eleven';
-    filtered=FRESH.filter(p=>p.store===store&&(!q||[p.name,p.name_en,p.name_ar,p.brand,p.store].join(' ').toLowerCase().includes(q)));
+    filtered=FRESH.filter(p=>p.store===store&&(!q||[p.name,p.name_en,p.name_ar,p.brand,p.store,p.reason].join(' ').toLowerCase().includes(q)));
     shown=60;render();return;
   }
-  const pool=view==='fav'?[...products,...FRESH]:products;
+  const pool=(view==='fav'||/^\d{8,14}$/.test(q))?[...products,...FRESH]:products;
   filtered=pool.filter(p=>{
     if(view==='fav'&&!isFav(p))return false;
     if(v&&p.verdict!==v)return false;
@@ -270,7 +270,7 @@ function doSearch(){
     if(b&&p.brand!==b)return false;
     if(co&&p.country!==co)return false;
     if(q){
-      const hay=[p.barcode,p.name,p.name_en,p.name_ar,p.brand,p.category,catLabel(p.category),p.store,p.country,countryLabel(p.country)].join(' ').toLowerCase();
+      const hay=[p.barcode,p.reason,p.name,p.name_en,p.name_ar,p.brand,p.category,catLabel(p.category),p.store,p.country,countryLabel(p.country)].join(' ').toLowerCase();
       if(!hay.includes(q))return false;
     }
     return true;
@@ -360,7 +360,7 @@ function lookupBarcode(code){
   const candidates=[code];
   if(code.length===12)candidates.push('0'+code);
   if(code.length===13&&code[0]==='0')candidates.push(code.slice(1));
-  const p=products.find(x=>candidates.includes(String(x.barcode)));
+  const p=[...products,...FRESH].find(x=>candidates.includes(String(x.barcode))||candidates.some(c=>String(x.reason||'').replace(/\D/g,'')===c));
   $('q').value=code;
   ['fVerdict','fCategory','fStore','fBrand','fCountry'].forEach(id=>$(id).value='');
   if(p){
