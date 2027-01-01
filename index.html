@@ -89,6 +89,14 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 8px;li
 .scanframe{position:absolute;inset:30% 4%;border:3px solid #fff;border-radius:14px;box-shadow:0 0 0 999px rgba(0,0,0,.35);pointer-events:none}
 .scanstatus{text-align:center;font-size:15px;line-height:1.7;margin:14px 4px 4px}
 .scanclose{display:block;margin:14px auto 2px;background:var(--pink);color:#fff;border:0;border-radius:14px;padding:12px 36px;font-size:16px;cursor:pointer}
+.requestbtn{display:block;width:100%;background:#fff;color:var(--pink-dark);border:2px solid var(--pink);border-radius:16px;padding:13px;font-size:17px;font-weight:700;cursor:pointer;margin-bottom:10px}
+.requestForm label{display:block;font-weight:700;color:var(--pink-dark);margin:14px 0 6px}
+.requestForm input{width:100%;padding:12px;border:2px solid var(--border);border-radius:12px;font-size:16px;background:#fff}
+.requestForm .hint{color:var(--muted);line-height:1.7;font-size:14px}
+.requestActions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.requestActions button{flex:1;min-width:180px;border:0;border-radius:999px;padding:13px 18px;font-size:16px;font-weight:700;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--pink),var(--pink-dark))}
+.requestActions button.secondary{background:#fff;color:var(--pink-dark);border:2px solid var(--pink)}
+.requestStatus{margin-top:12px;line-height:1.7;color:var(--muted);font-size:14px}
 </style>
 </head>
 <body>
@@ -113,6 +121,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 8px;li
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M11 8v8M15 8v8M18 8v8"/></svg>
     <span id="scanBtnText">امسح الباركود بالكاميرا</span>
   </button>
+  <button class="requestbtn" id="requestBtn" type="button">📸 اطلب فحص منتج</button>
   <div class="favbar">
     <button id="filterBtn" aria-expanded="false" aria-controls="filtersPanel">تصفية ⌄</button>
     <button id="tabFav">المفضلة (0)</button>
@@ -174,26 +183,48 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 8px;li
   </div>
 </div>
 
+<div class="modal" id="requestModal">
+  <div class="sheet requestForm">
+    <button class="close" id="requestClose" type="button">✕</button>
+    <h2 id="requestTitle">📸 اطلب فحص منتج</h2>
+    <p class="hint" id="requestText"></p>
+    <label id="requestBarcodeLabel" for="requestBarcode"></label>
+    <input id="requestBarcode" inputmode="numeric" autocomplete="off">
+    <label id="requestNameLabel" for="requestName"></label>
+    <input id="requestName" autocomplete="off">
+    <label id="requestStoreLabel" for="requestStore"></label>
+    <input id="requestStore" autocomplete="off">
+    <label id="requestPhotoLabel" for="requestPhoto"></label>
+    <input id="requestPhoto" type="file" accept="image/*" multiple>
+    <p class="hint" id="requestPhotoHint"></p>
+    <div class="requestActions">
+      <button id="requestShare" type="button"></button>
+      <button id="requestMail" class="secondary" type="button"></button>
+    </div>
+    <div class="requestStatus" id="requestStatus" role="status"></div>
+  </div>
+</div>
+
 <script>
 const I18N={
  ar:{dir:'rtl',title:'حلال هوكايدو',subtitle:'تحقق من المنتجات في متاجر هوكايدو قبل الشراء',search:'ابحث بالاسم أو أدخل رقم الباركود',go:'بحث',
    allVerdicts:'كل الأحكام',allCategories:'كل التصنيفات',allStores:'كل المتاجر',allBrands:'كل الماركات',allCountries:'كل الدول',
    halal:'حلال',haram:'غير حلال',doubtful:'مشتبه فيه',results:n=>`النتائج: ${n} منتج`,more:'عرض المزيد',
-   empty:'لا توجد نتائج مطابقة. جرّب كلمة أخرى أو امسح التصفية.',allProducts:'كل المنتجات',favorites:'المفضلة',filter:'تصفية',fresh:'الطازج',favEmpty:'لا توجد منتجات في المفضلة بعد. اضغط القلب على أي منتج لحفظه هنا على جهازك.',addFav:'حفظ في المفضلة',removeFav:'إزالة من المفضلة',freshSei:'طازج سيكومارت',freshSeven:'طازج سفن إليفن',price:'السعر',freshNotice:'منتجات طازجة من غير باركود ثابت، تُعرف بالصورة والاسم. مكونات المنتجات الطازجة قد تتغير، فتحقق من العبوة قبل الشراء.',mapAlt:'خريطة هوكايدو الزهرية بأزهار الساكورا',notFound:code=>`هذا المنتج غير مسجل بعد (الباركود: ${code}). هذا لا يعني أنه غير حلال؛ لم نتحقق منه بعد. تأكد من الرقم، أو ابحث بالاسم، أو أرسل لنا صورة المنتج والباركود لإضافته.`,invalidBarcode:code=>`يبدو أن رقم الباركود غير صحيح (${code}). تأكد من كل الأرقام وحاول مرة أخرى، أو امسحه بالكاميرا.`,sendProduct:'أرسل هذا المنتج لإضافته',mailSubject:code=>`طلب إضافة منتج - باركود ${code}`,mailBody:code=>`السلام عليكم،\nأريد إضافة منتج غير مسجل.\nالباركود: ${code}\nاسم المنتج:\nالمتجر:\nسأرفق صورة المنتج والباركود.\nشكرًا لكم.`,loading:'جارٍ تحميل المنتجات…',loadError:'تعذّر تحميل بيانات المنتجات. تحقق من الاتصال وحاول مرة أخرى.',retry:'إعادة المحاولة',scanInvalid:'هذا الرمز ليس رقم باركود. وجّه الكاميرا نحو باركود المنتج.',scan:'امسح الباركود بالكاميرا',scanTitle:'مسح الباركود',scanHint:'وجّه الكاميرا نحو الباركود حتى يظهر الحكم.',scanChecking:'تمت قراءة رقم، جارٍ التحقق… ثبّت الهاتف لحظة.',scanTips:'لم يُقرأ الباركود بعد. قرّب الهاتف قليلًا أو أبعده، وحسّن الإضاءة، وثبّت يدك، وتأكد أن الباركود كامل داخل الإطار. يمكنك أيضًا إغلاق الكاميرا وإدخال الرقم يدويًا.',scanStarting:'جارٍ تشغيل الكاميرا…',scanDenied:'لم يتم السماح باستخدام الكاميرا. اسمح بالكاميرا من إعدادات المتصفح، أو أدخل رقم الباركود يدويًا.',scanError:'تعذّر تشغيل الكاميرا على هذا الجهاز. يمكنك إدخال رقم الباركود يدويًا.',close:'إغلاق',storageWarn:'تعذّر حفظ المفضلة واللغة على هذا الجهاز، فستبقى لهذه الجلسة فقط. البحث والمسح يعملان كالمعتاد.',freshFilterEmpty:'لا توجد منتجات طازجة مطابقة للتصفية الحالية في هذا القسم. جرّب تغيير الحكم أو مسح التصفية.',freshBadge:'طازج',restoreSearch:code=>`العودة إلى نتيجة الباركود ${code}`,
+   empty:'لا توجد نتائج مطابقة. جرّب كلمة أخرى أو امسح التصفية.',allProducts:'كل المنتجات',favorites:'المفضلة',filter:'تصفية',fresh:'الطازج',favEmpty:'لا توجد منتجات في المفضلة بعد. اضغط القلب على أي منتج لحفظه هنا على جهازك.',addFav:'حفظ في المفضلة',removeFav:'إزالة من المفضلة',freshSei:'طازج سيكومارت',freshSeven:'طازج سفن إليفن',price:'السعر',freshNotice:'منتجات طازجة من غير باركود ثابت، تُعرف بالصورة والاسم. مكونات المنتجات الطازجة قد تتغير، فتحقق من العبوة قبل الشراء.',mapAlt:'خريطة هوكايدو الزهرية بأزهار الساكورا',notFound:code=>`هذا المنتج غير مسجل بعد (الباركود: ${code}). هذا لا يعني أنه غير حلال؛ لم نتحقق منه بعد. تأكد من الرقم، أو ابحث بالاسم، أو أرسل لنا صورة المنتج والباركود لإضافته.`,invalidBarcode:code=>`يبدو أن رقم الباركود غير صحيح (${code}). تأكد من كل الأرقام وحاول مرة أخرى، أو امسحه بالكاميرا.`,sendProduct:'📸 اطلب فحص منتج',requestTitle:'📸 اطلب فحص منتج',requestText:'لم تجد المنتج؟ أرسل لنا صورة المنتج والباركود وسنفحصه ونضيفه إن شاء الله. لا تحتاج إلى تسجيل.',requestBarcode:'رقم الباركود',requestName:'اسم المنتج (اختياري)',requestStore:'المتجر (اختياري)',requestPhoto:'صورة المنتج والباركود',requestPhotoHint:'يمكنك اختيار صورة أو أكثر: صورة وجه المنتج وصورة الباركود والمكونات إن أمكن.',requestShare:'إرسال الصورة والباركود',requestMail:'إرسال بالبريد الإلكتروني',requestNeed:'اكتب رقم الباركود أو اختر صورة المنتج أولًا.',requestShareHint:'اختر تطبيق البريد من قائمة المشاركة، وأرسل الطلب إلى habiba.japan2025@gmail.com',requestMailHint:'سيفتح بريدك الإلكتروني جاهزًا بالباركود؛ أرفق صورة المنتج والباركود قبل الإرسال.',requestCancelled:'لم يتم الإرسال. يمكنك المحاولة مرة أخرى أو استخدام البريد الإلكتروني.',mailSubject:code=>`طلب فحص منتج - باركود ${code||'غير مكتوب'}`,mailBody:(code,name,store)=>`السلام عليكم،\nأطلب فحص منتج غير مسجل وإضافته.\nالباركود: ${code||''}\nاسم المنتج: ${name||''}\nالمتجر: ${store||''}\nأرفق صورة المنتج والباركود.\nشكرًا لكم.`,loading:'جارٍ تحميل المنتجات…',loadError:'تعذّر تحميل بيانات المنتجات. تحقق من الاتصال وحاول مرة أخرى.',retry:'إعادة المحاولة',scanInvalid:'هذا الرمز ليس رقم باركود. وجّه الكاميرا نحو باركود المنتج.',scan:'امسح الباركود بالكاميرا',scanTitle:'مسح الباركود',scanHint:'وجّه الكاميرا نحو الباركود حتى يظهر الحكم.',scanChecking:'تمت قراءة رقم، جارٍ التحقق… ثبّت الهاتف لحظة.',scanTips:'لم يُقرأ الباركود بعد. قرّب الهاتف قليلًا أو أبعده، وحسّن الإضاءة، وثبّت يدك، وتأكد أن الباركود كامل داخل الإطار. يمكنك أيضًا إغلاق الكاميرا وإدخال الرقم يدويًا.',scanStarting:'جارٍ تشغيل الكاميرا…',scanDenied:'لم يتم السماح باستخدام الكاميرا. اسمح بالكاميرا من إعدادات المتصفح، أو أدخل رقم الباركود يدويًا.',scanError:'تعذّر تشغيل الكاميرا على هذا الجهاز. يمكنك إدخال رقم الباركود يدويًا.',close:'إغلاق',storageWarn:'تعذّر حفظ المفضلة واللغة على هذا الجهاز، فستبقى لهذه الجلسة فقط. البحث والمسح يعملان كالمعتاد.',freshFilterEmpty:'لا توجد منتجات طازجة مطابقة للتصفية الحالية في هذا القسم. جرّب تغيير الحكم أو مسح التصفية.',freshBadge:'طازج',restoreSearch:code=>`العودة إلى نتيجة الباركود ${code}`,
    noImg:'لا توجد صورة',brand:'الماركة',category:'التصنيف',store:'المتجر',country:'الدولة',barcode:'الباركود',reason:'سبب الحكم',ingredients:'المكونات',lastReviewed:'آخر مراجعة',
    aboutTitle:'🌸 من نحن',aboutText:'صاحبة الموقع حبيبة أحمد، خريجة قسم اللغة اليابانية، وتقيم في سابورو بهوكايدو. نراجع مكونات المنتجات اليابانية، ونتواصل مع الشركات للتأكد من مصادر المكونات، حتى يسهل على المسلمين في هوكايدو اختيار طعامهم باطمئنان.',tabContact:'🌸 تواصل معنا',tabSupport:'💗 ادعم',contactTitle:'🌸 تواصل معنا',contactText:'هل لديك منتج تريد إضافته، أو معلومة أو ملاحظة؟ راسلنا وسنرد عليك.',contactBtn:'إرسال بريد إلكتروني',supportTitle:'💗 ادعم حلال هوكايدو',supportText:'الموقع مجاني للجميع. دعمك يساعدنا على إضافة منتجات أكثر والحفاظ على الموقع.',supportBtn:'الدعم عبر PayPal',supportNote:'جزاكم الله خيرًا.',
    footer:'قاعدة بيانات مجتمعية للمسلمين في هوكايدو. الأحكام مبنية على مراجعة المكونات المعلنة، وقد تتغير تركيبة المنتجات؛ تحقق دائمًا من عبوة المنتج قبل الشراء.',visits:n=>`🌸 زار الموقع ${n} مرة`},
  en:{dir:'ltr',title:'Halal Hokkaido',subtitle:'Check products in Hokkaido stores before you buy',search:'Search by name or enter a barcode number',go:'Search',
    allVerdicts:'All verdicts',allCategories:'All categories',allStores:'All stores',allBrands:'All brands',allCountries:'All countries',
    halal:'Halal',haram:'Not halal',doubtful:'Doubtful',results:n=>`Results: ${n} products`,more:'Show more',
-   empty:'No matching results. Try another word or clear the filters.',allProducts:'All products',favorites:'Favorites',filter:'Filters',fresh:'Fresh',favEmpty:'No favorites yet. Tap the heart on any product to save it here on your device.',addFav:'Save to favorites',removeFav:'Remove from favorites',freshSei:'Seicomart Fresh',freshSeven:'Seven-Eleven Fresh',price:'Price',freshNotice:'Fresh items with no fixed barcode, identified by photo and name. Fresh recipes can change, so check the pack before buying.',mapAlt:'Pink map of Hokkaido with cherry blossoms',notFound:code=>`This product is not registered yet (barcode: ${code}). That does not mean it is not halal; we have not checked it yet. Check the number, search by name, or send us a photo of the product and its barcode so we can add it.`,invalidBarcode:code=>`This barcode number looks incorrect (${code}). Check every digit and try again, or scan it with the camera.`,sendProduct:'Send this product to be added',mailSubject:code=>`Product addition request - barcode ${code}`,mailBody:code=>`Hello,\nI would like to add an unregistered product.\nBarcode: ${code}\nProduct name:\nStore:\nI will attach a photo of the product and its barcode.\nThank you.`,loading:'Loading products…',loadError:'Product data could not be loaded. Check your connection and try again.',retry:'Try again',scanInvalid:'This code is not a barcode number. Point the camera at the product barcode.',scan:'Scan barcode with camera',scanTitle:'Scan barcode',scanHint:'Point the camera at the barcode until the verdict appears.',scanChecking:'A number was read — verifying… hold the phone steady for a moment.',scanTips:'The barcode has not been read yet. Move the phone a little closer or farther away, improve the light, hold your hand steady, and make sure the whole barcode is inside the frame. You can also close the camera and type the number.',scanStarting:'Starting camera…',scanDenied:'Camera access was not allowed. Allow the camera in your browser settings, or enter the barcode number manually.',scanError:'The camera could not be started on this device. You can enter the barcode number manually.',close:'Close',storageWarn:'Favorites and language could not be saved on this device, so they will last for this session only. Search and scanning work as usual.',freshFilterEmpty:'No fresh items in this section match the current filters. Try changing the verdict or clearing the filters.',freshBadge:'Fresh',restoreSearch:code=>`Back to barcode result ${code}`,
+   empty:'No matching results. Try another word or clear the filters.',allProducts:'All products',favorites:'Favorites',filter:'Filters',fresh:'Fresh',favEmpty:'No favorites yet. Tap the heart on any product to save it here on your device.',addFav:'Save to favorites',removeFav:'Remove from favorites',freshSei:'Seicomart Fresh',freshSeven:'Seven-Eleven Fresh',price:'Price',freshNotice:'Fresh items with no fixed barcode, identified by photo and name. Fresh recipes can change, so check the pack before buying.',mapAlt:'Pink map of Hokkaido with cherry blossoms',notFound:code=>`This product is not registered yet (barcode: ${code}). That does not mean it is not halal; we have not checked it yet. Check the number, search by name, or send us a photo of the product and its barcode so we can add it.`,invalidBarcode:code=>`This barcode number looks incorrect (${code}). Check every digit and try again, or scan it with the camera.`,sendProduct:'📸 Request a product check',requestTitle:'📸 Request a product check',requestText:'Could not find the product? Send us a photo of the product and its barcode and we will check and add it. No registration needed.',requestBarcode:'Barcode number',requestName:'Product name (optional)',requestStore:'Store (optional)',requestPhoto:'Photo of the product and barcode',requestPhotoHint:'You can choose one or more photos: the front of the product, its barcode, and its ingredients if possible.',requestShare:'Send photo and barcode',requestMail:'Send by email',requestNeed:'Enter the barcode number or choose a product photo first.',requestShareHint:'Choose your mail app from the share sheet and send the request to habiba.japan2025@gmail.com',requestMailHint:'Your email app will open with the barcode ready; attach the product and barcode photo before sending.',requestCancelled:'Nothing was sent. You can try again or use email.',mailSubject:code=>`Product check request - barcode ${code||'not provided'}`,mailBody:(code,name,store)=>`Hello,\nPlease check and add this unregistered product.\nBarcode: ${code||''}\nProduct name: ${name||''}\nStore: ${store||''}\nI am attaching a photo of the product and its barcode.\nThank you.`,loading:'Loading products…',loadError:'Product data could not be loaded. Check your connection and try again.',retry:'Try again',scanInvalid:'This code is not a barcode number. Point the camera at the product barcode.',scan:'Scan barcode with camera',scanTitle:'Scan barcode',scanHint:'Point the camera at the barcode until the verdict appears.',scanChecking:'A number was read — verifying… hold the phone steady for a moment.',scanTips:'The barcode has not been read yet. Move the phone a little closer or farther away, improve the light, hold your hand steady, and make sure the whole barcode is inside the frame. You can also close the camera and type the number.',scanStarting:'Starting camera…',scanDenied:'Camera access was not allowed. Allow the camera in your browser settings, or enter the barcode number manually.',scanError:'The camera could not be started on this device. You can enter the barcode number manually.',close:'Close',storageWarn:'Favorites and language could not be saved on this device, so they will last for this session only. Search and scanning work as usual.',freshFilterEmpty:'No fresh items in this section match the current filters. Try changing the verdict or clearing the filters.',freshBadge:'Fresh',restoreSearch:code=>`Back to barcode result ${code}`,
    noImg:'No photo',brand:'Brand',category:'Category',store:'Store',country:'Country',barcode:'Barcode',reason:'Reason',ingredients:'Ingredients',lastReviewed:'Last reviewed',
    aboutTitle:'🌸 About us',aboutText:'This site is run by Habiba Ahmed, a graduate in Japanese language who lives in Sapporo, Hokkaido. We review the ingredients of Japanese products and contact companies to confirm ingredient sources, so Muslims in Hokkaido can choose their food with confidence.',tabContact:'🌸 Contact us',tabSupport:'💗 Support',contactTitle:'🌸 Contact us',contactText:'Do you have a product you would like added, or information or a note? Write to us and we will reply.',contactBtn:'Send an email',supportTitle:'💗 Support Halal Hokkaido',supportText:'This site is free for everyone. Your support helps us add more products and keep the site running.',supportBtn:'Support via PayPal',supportNote:'Thank you.',
    footer:'A community database for Muslims in Hokkaido. Verdicts are based on declared ingredients; recipes can change, so always check the pack before buying.',visits:n=>`🌸 Visited ${n} times`},
  ja:{dir:'ltr',title:'ハラール北海道',subtitle:'北海道のお店で買う前に商品を確認できます',search:'商品名で検索、またはバーコード番号を入力',go:'検索',
    allVerdicts:'すべての判定',allCategories:'すべての分類',allStores:'すべての店舗',allBrands:'すべてのブランド',allCountries:'すべての国',
    halal:'ハラール',haram:'ハラールではない',doubtful:'疑わしい',results:n=>`結果：${n}件`,more:'もっと見る',
-   empty:'該当する商品がありません。別の言葉で検索するか、絞り込みを解除してください。',allProducts:'すべての商品',favorites:'お気に入り',filter:'絞り込み',fresh:'フレッシュ',favEmpty:'お気に入りはまだありません。商品のハートを押すと、この端末に保存されます。',addFav:'お気に入りに保存',removeFav:'お気に入りから削除',freshSei:'セイコーマート フレッシュ',freshSeven:'セブン-イレブン フレッシュ',price:'価格',freshNotice:'固定のバーコードがないフレッシュ商品です。写真と名前で確認してください。配合が変わる場合があるため、購入前にパッケージをご確認ください。',mapAlt:'桜のあるピンク色の北海道の地図',notFound:code=>`この商品はまだ登録されていません（バーコード：${code}）。ハラールではないという意味ではなく、まだ確認できていない商品です。番号を確認するか、商品名で検索するか、商品とバーコードの写真を送ってください。追加いたします。`,invalidBarcode:code=>`バーコード番号が正しくないようです（${code}）。すべての数字を確認してもう一度お試しいただくか、カメラで読み取ってください。`,sendProduct:'この商品の追加を依頼する',mailSubject:code=>`商品追加のお願い - バーコード ${code}`,mailBody:code=>`こんにちは。\n未登録の商品の追加をお願いします。\nバーコード：${code}\n商品名：\n店舗：\n商品とバーコードの写真を添付します。\nよろしくお願いいたします。`,loading:'商品を読み込んでいます…',loadError:'商品データを読み込めませんでした。接続を確認してもう一度お試しください。',retry:'もう一度試す',scanInvalid:'これはバーコード番号ではありません。カメラを商品のバーコードに向けてください。',scan:'カメラでバーコードを読み取る',scanTitle:'バーコード読み取り',scanHint:'判定が表示されるまで、カメラをバーコードに向けてください。',scanChecking:'番号を読み取りました。確認中です…少しそのまま持ってください。',scanTips:'まだバーコードを読み取れていません。少し近づけるか離し、明るい場所で手ぶれしないように持ち、バーコード全体が枠の中に入るようにしてください。カメラを閉じて番号を手入力することもできます。',scanStarting:'カメラを起動しています…',scanDenied:'カメラの使用が許可されていません。ブラウザの設定でカメラを許可するか、バーコード番号を手入力してください。',scanError:'この端末ではカメラを起動できませんでした。バーコード番号を手入力できます。',close:'閉じる',storageWarn:'この端末にお気に入りと言語を保存できませんでした。このセッションのみ有効です。検索と読み取りは通常どおり使えます。',freshFilterEmpty:'このセクションには、現在の絞り込みに合うフレッシュ商品がありません。判定を変えるか、絞り込みを解除してください。',freshBadge:'フレッシュ',restoreSearch:code=>`バーコード ${code} の結果に戻る`,
+   empty:'該当する商品がありません。別の言葉で検索するか、絞り込みを解除してください。',allProducts:'すべての商品',favorites:'お気に入り',filter:'絞り込み',fresh:'フレッシュ',favEmpty:'お気に入りはまだありません。商品のハートを押すと、この端末に保存されます。',addFav:'お気に入りに保存',removeFav:'お気に入りから削除',freshSei:'セイコーマート フレッシュ',freshSeven:'セブン-イレブン フレッシュ',price:'価格',freshNotice:'固定のバーコードがないフレッシュ商品です。写真と名前で確認してください。配合が変わる場合があるため、購入前にパッケージをご確認ください。',mapAlt:'桜のあるピンク色の北海道の地図',notFound:code=>`この商品はまだ登録されていません（バーコード：${code}）。ハラールではないという意味ではなく、まだ確認できていない商品です。番号を確認するか、商品名で検索するか、商品とバーコードの写真を送ってください。追加いたします。`,invalidBarcode:code=>`バーコード番号が正しくないようです（${code}）。すべての数字を確認してもう一度お試しいただくか、カメラで読み取ってください。`,sendProduct:'📸 商品の確認を依頼する',requestTitle:'📸 商品の確認を依頼する',requestText:'商品が見つかりませんか。商品とバーコードの写真を送ってください。確認して追加いたします。登録は不要です。',requestBarcode:'バーコード番号',requestName:'商品名（任意）',requestStore:'店舗（任意）',requestPhoto:'商品とバーコードの写真',requestPhotoHint:'写真は複数選べます。商品の表、バーコード、可能であれば原材料の写真をお送りください。',requestShare:'写真とバーコードを送る',requestMail:'メールで送る',requestNeed:'バーコード番号を入力するか、商品の写真を選んでください。',requestShareHint:'共有画面でメールアプリを選び、habiba.japan2025@gmail.com 宛てに送ってください。',requestMailHint:'バーコード入りのメール画面が開きます。送信前に商品とバーコードの写真を添付してください。',requestCancelled:'送信されませんでした。もう一度お試しいただくか、メールをご利用ください。',mailSubject:code=>`商品確認のお願い - バーコード ${code||'未入力'}`,mailBody:(code,name,store)=>`こんにちは。\n未登録の商品の確認と追加をお願いします。\nバーコード：${code||''}\n商品名：${name||''}\n店舗：${store||''}\n商品とバーコードの写真を添付します。\nよろしくお願いいたします。`,loading:'商品を読み込んでいます…',loadError:'商品データを読み込めませんでした。接続を確認してもう一度お試しください。',retry:'もう一度試す',scanInvalid:'これはバーコード番号ではありません。カメラを商品のバーコードに向けてください。',scan:'カメラでバーコードを読み取る',scanTitle:'バーコード読み取り',scanHint:'判定が表示されるまで、カメラをバーコードに向けてください。',scanChecking:'番号を読み取りました。確認中です…少しそのまま持ってください。',scanTips:'まだバーコードを読み取れていません。少し近づけるか離し、明るい場所で手ぶれしないように持ち、バーコード全体が枠の中に入るようにしてください。カメラを閉じて番号を手入力することもできます。',scanStarting:'カメラを起動しています…',scanDenied:'カメラの使用が許可されていません。ブラウザの設定でカメラを許可するか、バーコード番号を手入力してください。',scanError:'この端末ではカメラを起動できませんでした。バーコード番号を手入力できます。',close:'閉じる',storageWarn:'この端末にお気に入りと言語を保存できませんでした。このセッションのみ有効です。検索と読み取りは通常どおり使えます。',freshFilterEmpty:'このセクションには、現在の絞り込みに合うフレッシュ商品がありません。判定を変えるか、絞り込みを解除してください。',freshBadge:'フレッシュ',restoreSearch:code=>`バーコード ${code} の結果に戻る`,
    noImg:'写真なし',brand:'ブランド',category:'分類',store:'店舗',country:'国',barcode:'バーコード',reason:'判定理由',ingredients:'原材料',lastReviewed:'最終確認日',
    aboutTitle:'🌸 私たちについて',aboutText:'このサイトの運営者は、札幌市在住で日本語学科を卒業したハビーバ・アフメドです。日本の商品の原材料を確認し、原材料の由来について企業へ問い合わせることで、北海道のムスリムの皆さまが安心して食品を選べるようお手伝いしています。',tabContact:'🌸 お問い合わせ',tabSupport:'💗 応援する',contactTitle:'🌸 お問い合わせ',contactText:'追加してほしい商品や、情報・ご意見がありましたら、メールでお知らせください。',contactBtn:'メールを送る',supportTitle:'💗 ハラール北海道を応援する',supportText:'このサイトはどなたでも無料で使えます。皆さまのご支援が、商品の追加とサイトの運営に役立ちます。',supportBtn:'PayPalで応援する',supportNote:'ありがとうございます。',
    footer:'北海道のムスリムのためのコミュニティデータベースです。判定は表示原材料に基づきます。配合が変わる場合があるため、購入前に必ずパッケージをご確認ください。',visits:n=>`🌸 訪問回数：${n}回`}
@@ -381,7 +412,7 @@ function applyLang(){
   $('title').textContent=t().title;$('subtitle').textContent=t().subtitle;
   $('q').placeholder=t().search;$('go').textContent=t().go;$('more').textContent=t().more;$('footer').textContent=t().footer;renderVisits();
   updateFilterBtn();$('aboutTitle').textContent=t().aboutTitle;$('aboutText').textContent=t().aboutText;$('contactTitle').textContent=t().contactTitle;$('contactText').textContent=t().contactText;$('contactBtn').textContent=t().contactBtn;$('supportTitle').textContent=t().supportTitle;$('supportText').textContent=t().supportText;$('supportBtn').textContent=t().supportBtn;$('supportNote').textContent=t().supportNote;
-  $('scanBtnText').textContent=t().scan;$('scanTitle').textContent=t().scanTitle;$('scanClose').textContent=t().close;$('heroMap').alt=t().mapAlt;updateFavTabs();
+  $('requestBtn').textContent=t().sendProduct;$('requestTitle').textContent=t().requestTitle;$('requestText').textContent=t().requestText;$('requestBarcodeLabel').textContent=t().requestBarcode;$('requestBarcode').placeholder=t().requestBarcode;$('requestNameLabel').textContent=t().requestName;$('requestStoreLabel').textContent=t().requestStore;$('requestPhotoLabel').textContent=t().requestPhoto;$('requestPhotoHint').textContent=t().requestPhotoHint;$('requestShare').textContent=t().requestShare;$('requestMail').textContent=t().requestMail;$('scanBtnText').textContent=t().scan;$('scanTitle').textContent=t().scanTitle;$('scanClose').textContent=t().close;$('heroMap').alt=t().mapAlt;updateFavTabs();
   document.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
   if(!storageSet('hh-lang',lang))storageUnavailable=true;
   showStorageNotice();updateRestoreBar();
@@ -444,8 +475,8 @@ function render(){
   if(filtered.length)$('empty').innerHTML='';
   if(!filtered.length){
     if(emptyState&&emptyState.type==='notFound'){
-      const href='mailto:habiba.japan2025@gmail.com?subject='+encodeURIComponent(t().mailSubject(emptyState.code))+'&body='+encodeURIComponent(t().mailBody(emptyState.code));
-      $('empty').innerHTML=esc(t().notFound(emptyState.code))+'<br><a class="btn" href="'+esc(href)+'">'+esc(t().sendProduct)+'</a>';
+      $('empty').innerHTML=esc(t().notFound(emptyState.code))+'<br><button type="button" class="btn" id="requestFromEmpty">'+esc(t().sendProduct)+'</button>';
+      $('requestFromEmpty').onclick=()=>openRequest(emptyState.code);
     }else if(emptyState&&emptyState.type==='freshFilter'){
       $('empty').textContent=t().freshFilterEmpty;
     }else if(emptyState&&emptyState.type==='invalid'){
@@ -477,6 +508,44 @@ function openDetail(p){
   const fb=$('sheet').querySelector('.favbtn');
   if(fb)fb.onclick=()=>{toggleFav(p);openDetail(p);doSearch({keepShown:true});};
 }
+function openRequest(code){
+  const typed=barcodeCandidate($('q').value);
+  $('requestBarcode').value=code||typed||'';
+  $('requestStatus').textContent='';
+  $('requestModal').classList.add('open');
+}
+function requestValues(){
+  return {code:$('requestBarcode').value.trim(),name:$('requestName').value.trim(),store:$('requestStore').value.trim(),files:[...$('requestPhoto').files]};
+}
+async function shareRequest(){
+  const {code,name,store,files}=requestValues();
+  if(!code&&!files.length){$('requestStatus').textContent=t().requestNeed;return;}
+  const text=t().mailBody(code,name,store)+'\n'+t().requestShareHint;
+  const data={title:t().mailSubject(code),text};
+  if(files.length)data.files=files;
+  try{
+    if(navigator.share&&(!files.length||(navigator.canShare&&navigator.canShare(data)))){
+      $('requestStatus').textContent=t().requestShareHint;
+      await navigator.share(data);
+    }else{
+      mailRequest();
+    }
+  }catch(e){
+    if(e&&e.name==='AbortError')$('requestStatus').textContent=t().requestCancelled;
+    else mailRequest();
+  }
+}
+function mailRequest(){
+  const {code,name,store,files}=requestValues();
+  if(!code&&!files.length){$('requestStatus').textContent=t().requestNeed;return;}
+  $('requestStatus').textContent=t().requestMailHint;
+  location.href='mailto:habiba.japan2025@gmail.com?subject='+encodeURIComponent(t().mailSubject(code))+'&body='+encodeURIComponent(t().mailBody(code,name,store));
+}
+$('requestBtn').onclick=()=>openRequest('');
+$('requestClose').onclick=()=>$('requestModal').classList.remove('open');
+$('requestModal').onclick=e=>{if(e.target.id==='requestModal')$('requestModal').classList.remove('open')};
+$('requestShare').onclick=shareRequest;
+$('requestMail').onclick=mailRequest;
 $('modal').onclick=e=>{if(e.target.id==='modal')$('modal').classList.remove('open')};
 document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;applyLang();});
 ['fVerdict','fCategory','fStore','fBrand','fCountry'].forEach(id=>$(id).onchange=()=>{updateFilterBtn();doSearch();});
