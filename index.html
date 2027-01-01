@@ -66,7 +66,7 @@ main{max-width:1100px;margin:0 auto;padding:12px 12px 40px}
 .modal.open{display:flex}
 .sheet{background:#fff;border-radius:20px 20px 0 0;max-width:640px;width:100%;max-height:92vh;overflow:auto;padding:18px}
 @media(min-width:700px){.modal{align-items:center}.sheet{border-radius:20px}}
-.sheet img.big{width:100%;max-height:340px;object-fit:contain;background:#fdf0f4;border-radius:14px}
+.sheet img.big{width:100%;max-height:230px;object-fit:contain;background:#fdf0f4;border-radius:14px}
 .sheet h2{margin:12px 0 4px;font-size:20px}
 .sheet .row{margin:8px 0;font-size:15px;line-height:1.6}
 .sheet .row b{color:var(--pink-dark)}
@@ -113,7 +113,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 8px;li
 .historyDelete{border:0;background:#fff;color:var(--pink-dark);border-radius:999px;width:34px;height:34px;cursor:pointer;flex:none}
 .originBadge{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:700;background:#e7f6ee;color:var(--green);border:1.5px solid #bfe6cf;margin-top:4px}
 .originBadge.scan{background:#eaf2ff;color:#2456a6;border-color:#c7dbff}
-.comments{margin-top:22px;border-top:2px solid var(--border);padding-top:16px}
+.comments{margin-top:14px;border:2px solid var(--pink);background:#fff7fa;border-radius:16px;padding:14px}
 .comments h3{margin:0 0 6px;color:var(--pink-dark);font-size:19px}
 .comments .hint{color:var(--muted);line-height:1.7;font-size:14px;margin:0 0 12px}
 .commentItem{background:#fdf6f8;border:2px solid var(--border);border-radius:16px;padding:12px;margin-bottom:10px}
@@ -549,9 +549,9 @@ function openDetail(p){
     <h2>${esc(dispName(p))}</h2>
     ${subName(p)?`<div class="row">${esc(subName(p))}</div>`:''}
     <div class="detailTop"><span class="badge ${esc(p.verdict)}">${esc(t()[p.verdict]||p.verdict)}</span>${originBadges(p)}${favButton(p,true)}<button type="button" class="commentsBtn" id="commentsBtn">${esc(t().commentsBtn)}</button></div>
+    <section class="comments" id="commentsSection"></section>
     ${rows}
-    ${p.ingredients?`<div class="row"><b>${esc(t().ingredients)}:</b></div><div class="ing" dir="auto">${esc(p.ingredients)}</div>`:''}
-    <section class="comments" id="commentsSection"></section>`;
+    ${p.ingredients?`<div class="row"><b>${esc(t().ingredients)}:</b></div><div class="ing" dir="auto">${esc(p.ingredients)}</div>`:''}`;
   $('modal').classList.add('open');
   const fb=$('sheet').querySelector('.favbtn');
   if(fb)fb.onclick=()=>{toggleFav(p);openDetail(p);doSearch({keepShown:true});};
@@ -593,16 +593,16 @@ function renderComments(p){
   const {approved,pending}=commentsFor(p);
   const total=approved.length+pending.length;
   box.innerHTML='<h3>'+esc(t().commentsTitle)+(total?' ('+total+')':'')+'</h3>'
-    +'<p class="hint">'+esc(t().commentsHint)+'</p>'
-    +(total?approved.map(c=>commentItemHtml(c,false)).join('')+pending.map(c=>commentItemHtml(c,true)).join('')
-           :'<div class="commentsEmpty">'+esc(t().commentsEmpty)+'</div>')
     +'<form class="commentForm" id="commentForm">'
-    +'<label for="commentName">'+esc(t().commentName)+'</label>'
-    +'<input id="commentName" maxlength="40" autocomplete="name" placeholder="'+esc(t().commentNamePh)+'">'
     +'<label for="commentText">'+esc(t().commentText)+'</label>'
     +'<textarea id="commentText" maxlength="500" placeholder="'+esc(t().commentTextPh)+'"></textarea>'
+    +'<label for="commentName">'+esc(t().commentName)+'</label>'
+    +'<input id="commentName" maxlength="40" autocomplete="name" placeholder="'+esc(t().commentNamePh)+'">'
     +'<button class="commentSubmit" type="submit">'+esc(t().commentSend)+'</button>'
-    +'<div class="commentStatus" id="commentStatus" role="status"></div></form>';
+    +'<div class="commentStatus" id="commentStatus" role="status"></div></form>'
+    +'<p class="hint" style="margin-top:12px">'+esc(t().commentsHint)+'</p>'
+    +(total?approved.map(c=>commentItemHtml(c,false)).join('')+pending.map(c=>commentItemHtml(c,true)).join('')
+           :'<div class="commentsEmpty">'+esc(t().commentsEmpty)+'</div>');
   box.querySelectorAll('[data-comment-delete]').forEach(btn=>btn.onclick=()=>{
     pendingComments=pendingComments.filter(c=>String(c.id)!==btn.dataset.commentDelete);
     savePendingComments();renderComments(p);
