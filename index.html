@@ -136,7 +136,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 8px;li
 </head>
 <body>
 <header>
-  <img class="heroMap" id="heroMap" src="hokkaido-sakura.jpg" alt="خريطة هوكايدو الزهرية بأزهار الساكورا">
+  <img class="heroMap" id="heroMap" fetchpriority="high" decoding="async" src="hokkaido-sakura.jpg" alt="خريطة هوكايدو الزهرية بأزهار الساكورا">
   <div class="headText">
     <h1 id="title">حلال هوكايدو</h1>
     <p id="subtitle">تحقق من المنتجات في متاجر هوكايدو قبل الشراء</p>
@@ -512,7 +512,7 @@ function render(){
   $('grid').innerHTML=slice.map((p,i)=>`
    <div class="card" data-i="${i}">
      ${favButton(p,false)}
-     <div class="img">${p.image?`<img loading="lazy" src="${esc(p.image)}" alt="${esc(dispName(p))}" onerror="imgFallback(this)">`:`<div class="noimg">${esc(t().noImg)}</div>`}</div>
+     <div class="img">${p.image?`<img loading="lazy" decoding="async" src="${esc(p.image)}" alt="${esc(dispName(p))}" onerror="imgFallback(this)">`:`<div class="noimg">${esc(t().noImg)}</div>`}</div>
      <div class="body">
        <div class="name">${esc(dispName(p))}</div>
        ${subName(p)?`<div class="sub">${esc(subName(p))}</div>`:''}
@@ -548,7 +548,7 @@ function openDetail(p){
     .filter(r=>r[1]).map(r=>`<div class="row"><b>${esc(r[0])}:</b> ${esc(r[1])}</div>`).join('');
   $('sheet').innerHTML=`
     <button class="close" onclick="document.getElementById('modal').classList.remove('open')">✕</button>
-    ${p.image?`<img class="big" src="${esc(p.image)}" alt="${esc(dispName(p))}" onerror="imgFallback(this)">`:''}
+    ${p.image?`<img class="big" loading="lazy" decoding="async" src="${esc(p.image)}" alt="${esc(dispName(p))}" onerror="imgFallback(this)">`:''}
     <h2>${esc(dispName(p))}</h2>
     ${subName(p)?`<div class="row">${esc(subName(p))}</div>`:''}
     <div class="detailTop"><span class="badge ${esc(p.verdict)}">${esc(t()[p.verdict]||p.verdict)}</span>${originBadges(p)}${favButton(p,true)}<button type="button" class="commentsBtn" id="commentsBtn">${esc(t().commentsBtn)}</button></div>
@@ -843,7 +843,7 @@ function renderMyRequests(){
     const title=p?dispName(p):(item.name||item.barcode||t().sendProduct);
     const meta=[(isRequest?t().requestedOn:t().scannedOn)+': '+formatHistoryDate(item.date),item.barcode?t().barcode+': '+item.barcode:'',item.store||(p?p.store:'')].filter(Boolean).join(' · ');
     return '<div class="historyItem" data-id="'+esc(item.id)+'">'
-      +(p&&p.image?'<img src="'+esc(p.image)+'" alt="" onerror="this.remove()">':'')
+      +(p&&p.image?'<img loading="lazy" decoding="async" src="'+esc(p.image)+'" alt="" onerror="this.remove()">':'')
       +'<div class="historyMain"><div class="historyName">'+esc(title)+'</div>'
       +'<div class="historyMeta">'+esc(meta)+'</div>'
       +'<div class="historyBadges">'+status+origin+verdict+'</div></div>'
