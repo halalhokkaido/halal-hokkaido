@@ -75,7 +75,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 30px;l
 .scanbtn svg{flex:none}
 .scanwrap{position:relative;background:#000;border-radius:16px;overflow:hidden;aspect-ratio:3/4;max-height:62vh;margin:0 auto;width:100%}
 .scanwrap video{width:100%;height:100%;object-fit:cover;display:block}
-.scanframe{position:absolute;inset:32% 8%;border:3px solid #fff;border-radius:14px;box-shadow:0 0 0 999px rgba(0,0,0,.35);pointer-events:none}
+.scanframe{position:absolute;inset:30% 4%;border:3px solid #fff;border-radius:14px;box-shadow:0 0 0 999px rgba(0,0,0,.35);pointer-events:none}
 .scanstatus{text-align:center;font-size:15px;line-height:1.7;margin:14px 4px 4px}
 .scanclose{display:block;margin:14px auto 2px;background:var(--pink);color:#fff;border:0;border-radius:14px;padding:12px 36px;font-size:16px;cursor:pointer}
 </style>
@@ -156,21 +156,21 @@ const I18N={
  ar:{dir:'rtl',title:'حلال هوكايدو',subtitle:'تحقق من المنتجات في متاجر هوكايدو قبل الشراء',search:'ابحث بالاسم أو أدخل رقم الباركود',go:'بحث',
    allVerdicts:'كل الأحكام',allCategories:'كل التصنيفات',allStores:'كل المتاجر',allBrands:'كل الماركات',allCountries:'كل الدول',
    halal:'حلال',haram:'غير حلال',doubtful:'مشتبه فيه',results:n=>`النتائج: ${n} منتج`,more:'عرض المزيد',
-   empty:'لا توجد نتائج مطابقة. جرّب كلمة أخرى أو امسح التصفية.',allProducts:'كل المنتجات',favorites:'المفضلة',favEmpty:'لا توجد منتجات في المفضلة بعد. اضغط القلب على أي منتج لحفظه هنا على جهازك.',addFav:'حفظ في المفضلة',removeFav:'إزالة من المفضلة',freshSei:'طازج سيكومارت',freshSeven:'طازج سفن إليفن',price:'السعر',freshNotice:'منتجات طازجة من غير باركود ثابت، تُعرف بالصورة والاسم. مكونات المنتجات الطازجة قد تتغير، فتحقق من العبوة قبل الشراء.',mapAlt:'خريطة هوكايدو الزهرية بأزهار الساكورا',notFound:code=>`هذا المنتج غير مسجل بعد (الباركود: ${code}). هذا لا يعني أنه غير حلال؛ لم نتحقق منه بعد. تأكد من الرقم، أو ابحث بالاسم، أو أرسل لنا صورة المنتج والباركود لإضافته.`,invalidBarcode:code=>`يبدو أن رقم الباركود غير صحيح (${code}). تأكد من كل الأرقام وحاول مرة أخرى، أو امسحه بالكاميرا.`,sendProduct:'أرسل هذا المنتج لإضافته',mailSubject:code=>`طلب إضافة منتج - باركود ${code}`,mailBody:code=>`السلام عليكم،\nأريد إضافة منتج غير مسجل.\nالباركود: ${code}\nاسم المنتج:\nالمتجر:\nسأرفق صورة المنتج والباركود.\nشكرًا لكم.`,loading:'جارٍ تحميل المنتجات…',loadError:'تعذّر تحميل بيانات المنتجات. تحقق من الاتصال وحاول مرة أخرى.',retry:'إعادة المحاولة',scanInvalid:'هذا الرمز ليس رقم باركود. وجّه الكاميرا نحو باركود المنتج.',scan:'امسح الباركود بالكاميرا',scanTitle:'مسح الباركود',scanHint:'وجّه الكاميرا نحو الباركود حتى يظهر الحكم.',scanTips:'لم يُقرأ الباركود بعد. قرّب الهاتف قليلًا أو أبعده، وحسّن الإضاءة، وثبّت يدك، وتأكد أن الباركود كامل داخل الإطار. يمكنك أيضًا إغلاق الكاميرا وإدخال الرقم يدويًا.',scanStarting:'جارٍ تشغيل الكاميرا…',scanDenied:'لم يتم السماح باستخدام الكاميرا. اسمح بالكاميرا من إعدادات المتصفح، أو أدخل رقم الباركود يدويًا.',scanError:'تعذّر تشغيل الكاميرا على هذا الجهاز. يمكنك إدخال رقم الباركود يدويًا.',close:'إغلاق',
+   empty:'لا توجد نتائج مطابقة. جرّب كلمة أخرى أو امسح التصفية.',allProducts:'كل المنتجات',favorites:'المفضلة',favEmpty:'لا توجد منتجات في المفضلة بعد. اضغط القلب على أي منتج لحفظه هنا على جهازك.',addFav:'حفظ في المفضلة',removeFav:'إزالة من المفضلة',freshSei:'طازج سيكومارت',freshSeven:'طازج سفن إليفن',price:'السعر',freshNotice:'منتجات طازجة من غير باركود ثابت، تُعرف بالصورة والاسم. مكونات المنتجات الطازجة قد تتغير، فتحقق من العبوة قبل الشراء.',mapAlt:'خريطة هوكايدو الزهرية بأزهار الساكورا',notFound:code=>`هذا المنتج غير مسجل بعد (الباركود: ${code}). هذا لا يعني أنه غير حلال؛ لم نتحقق منه بعد. تأكد من الرقم، أو ابحث بالاسم، أو أرسل لنا صورة المنتج والباركود لإضافته.`,invalidBarcode:code=>`يبدو أن رقم الباركود غير صحيح (${code}). تأكد من كل الأرقام وحاول مرة أخرى، أو امسحه بالكاميرا.`,sendProduct:'أرسل هذا المنتج لإضافته',mailSubject:code=>`طلب إضافة منتج - باركود ${code}`,mailBody:code=>`السلام عليكم،\nأريد إضافة منتج غير مسجل.\nالباركود: ${code}\nاسم المنتج:\nالمتجر:\nسأرفق صورة المنتج والباركود.\nشكرًا لكم.`,loading:'جارٍ تحميل المنتجات…',loadError:'تعذّر تحميل بيانات المنتجات. تحقق من الاتصال وحاول مرة أخرى.',retry:'إعادة المحاولة',scanInvalid:'هذا الرمز ليس رقم باركود. وجّه الكاميرا نحو باركود المنتج.',scan:'امسح الباركود بالكاميرا',scanTitle:'مسح الباركود',scanHint:'وجّه الكاميرا نحو الباركود حتى يظهر الحكم.',scanChecking:'تمت قراءة رقم، جارٍ التحقق… ثبّت الهاتف لحظة.',scanTips:'لم يُقرأ الباركود بعد. قرّب الهاتف قليلًا أو أبعده، وحسّن الإضاءة، وثبّت يدك، وتأكد أن الباركود كامل داخل الإطار. يمكنك أيضًا إغلاق الكاميرا وإدخال الرقم يدويًا.',scanStarting:'جارٍ تشغيل الكاميرا…',scanDenied:'لم يتم السماح باستخدام الكاميرا. اسمح بالكاميرا من إعدادات المتصفح، أو أدخل رقم الباركود يدويًا.',scanError:'تعذّر تشغيل الكاميرا على هذا الجهاز. يمكنك إدخال رقم الباركود يدويًا.',close:'إغلاق',
    noImg:'لا توجد صورة',brand:'الماركة',category:'التصنيف',store:'المتجر',country:'الدولة',barcode:'الباركود',reason:'سبب الحكم',ingredients:'المكونات',lastReviewed:'آخر مراجعة',
    tabContact:'🌸 تواصل معنا',tabSupport:'💗 ادعم',contactTitle:'🌸 تواصل معنا',contactText:'هل لديك منتج تريد إضافته، أو معلومة أو ملاحظة؟ راسلنا وسنرد عليك.',contactBtn:'إرسال بريد إلكتروني',supportTitle:'💗 ادعم حلال هوكايدو',supportText:'الموقع مجاني للجميع. دعمك يساعدنا على إضافة منتجات أكثر والحفاظ على الموقع.',supportBtn:'الدعم عبر PayPal',supportNote:'جزاكم الله خيرًا.',
    footer:'قاعدة بيانات مجتمعية للمسلمين في هوكايدو. الأحكام مبنية على مراجعة المكونات المعلنة، وقد تتغير تركيبة المنتجات؛ تحقق دائمًا من عبوة المنتج قبل الشراء.'},
  en:{dir:'ltr',title:'Halal Hokkaido',subtitle:'Check products in Hokkaido stores before you buy',search:'Search by name or enter a barcode number',go:'Search',
    allVerdicts:'All verdicts',allCategories:'All categories',allStores:'All stores',allBrands:'All brands',allCountries:'All countries',
    halal:'Halal',haram:'Not halal',doubtful:'Doubtful',results:n=>`Results: ${n} products`,more:'Show more',
-   empty:'No matching results. Try another word or clear the filters.',allProducts:'All products',favorites:'Favorites',favEmpty:'No favorites yet. Tap the heart on any product to save it here on your device.',addFav:'Save to favorites',removeFav:'Remove from favorites',freshSei:'Seicomart Fresh',freshSeven:'Seven-Eleven Fresh',price:'Price',freshNotice:'Fresh items with no fixed barcode, identified by photo and name. Fresh recipes can change, so check the pack before buying.',mapAlt:'Pink map of Hokkaido with cherry blossoms',notFound:code=>`This product is not registered yet (barcode: ${code}). That does not mean it is not halal; we have not checked it yet. Check the number, search by name, or send us a photo of the product and its barcode so we can add it.`,invalidBarcode:code=>`This barcode number looks incorrect (${code}). Check every digit and try again, or scan it with the camera.`,sendProduct:'Send this product to be added',mailSubject:code=>`Product addition request - barcode ${code}`,mailBody:code=>`Hello,\nI would like to add an unregistered product.\nBarcode: ${code}\nProduct name:\nStore:\nI will attach a photo of the product and its barcode.\nThank you.`,loading:'Loading products…',loadError:'Product data could not be loaded. Check your connection and try again.',retry:'Try again',scanInvalid:'This code is not a barcode number. Point the camera at the product barcode.',scan:'Scan barcode with camera',scanTitle:'Scan barcode',scanHint:'Point the camera at the barcode until the verdict appears.',scanTips:'The barcode has not been read yet. Move the phone a little closer or farther away, improve the light, hold your hand steady, and make sure the whole barcode is inside the frame. You can also close the camera and type the number.',scanStarting:'Starting camera…',scanDenied:'Camera access was not allowed. Allow the camera in your browser settings, or enter the barcode number manually.',scanError:'The camera could not be started on this device. You can enter the barcode number manually.',close:'Close',
+   empty:'No matching results. Try another word or clear the filters.',allProducts:'All products',favorites:'Favorites',favEmpty:'No favorites yet. Tap the heart on any product to save it here on your device.',addFav:'Save to favorites',removeFav:'Remove from favorites',freshSei:'Seicomart Fresh',freshSeven:'Seven-Eleven Fresh',price:'Price',freshNotice:'Fresh items with no fixed barcode, identified by photo and name. Fresh recipes can change, so check the pack before buying.',mapAlt:'Pink map of Hokkaido with cherry blossoms',notFound:code=>`This product is not registered yet (barcode: ${code}). That does not mean it is not halal; we have not checked it yet. Check the number, search by name, or send us a photo of the product and its barcode so we can add it.`,invalidBarcode:code=>`This barcode number looks incorrect (${code}). Check every digit and try again, or scan it with the camera.`,sendProduct:'Send this product to be added',mailSubject:code=>`Product addition request - barcode ${code}`,mailBody:code=>`Hello,\nI would like to add an unregistered product.\nBarcode: ${code}\nProduct name:\nStore:\nI will attach a photo of the product and its barcode.\nThank you.`,loading:'Loading products…',loadError:'Product data could not be loaded. Check your connection and try again.',retry:'Try again',scanInvalid:'This code is not a barcode number. Point the camera at the product barcode.',scan:'Scan barcode with camera',scanTitle:'Scan barcode',scanHint:'Point the camera at the barcode until the verdict appears.',scanChecking:'A number was read — verifying… hold the phone steady for a moment.',scanTips:'The barcode has not been read yet. Move the phone a little closer or farther away, improve the light, hold your hand steady, and make sure the whole barcode is inside the frame. You can also close the camera and type the number.',scanStarting:'Starting camera…',scanDenied:'Camera access was not allowed. Allow the camera in your browser settings, or enter the barcode number manually.',scanError:'The camera could not be started on this device. You can enter the barcode number manually.',close:'Close',
    noImg:'No photo',brand:'Brand',category:'Category',store:'Store',country:'Country',barcode:'Barcode',reason:'Reason',ingredients:'Ingredients',lastReviewed:'Last reviewed',
    tabContact:'🌸 Contact us',tabSupport:'💗 Support',contactTitle:'🌸 Contact us',contactText:'Do you have a product you would like added, or information or a note? Write to us and we will reply.',contactBtn:'Send an email',supportTitle:'💗 Support Halal Hokkaido',supportText:'This site is free for everyone. Your support helps us add more products and keep the site running.',supportBtn:'Support via PayPal',supportNote:'Thank you.',
    footer:'A community database for Muslims in Hokkaido. Verdicts are based on declared ingredients; recipes can change, so always check the pack before buying.'},
  ja:{dir:'ltr',title:'ハラール北海道',subtitle:'北海道のお店で買う前に商品を確認できます',search:'商品名で検索、またはバーコード番号を入力',go:'検索',
    allVerdicts:'すべての判定',allCategories:'すべての分類',allStores:'すべての店舗',allBrands:'すべてのブランド',allCountries:'すべての国',
    halal:'ハラール',haram:'ハラールではない',doubtful:'疑わしい',results:n=>`結果：${n}件`,more:'もっと見る',
-   empty:'該当する商品がありません。別の言葉で検索するか、絞り込みを解除してください。',allProducts:'すべての商品',favorites:'お気に入り',favEmpty:'お気に入りはまだありません。商品のハートを押すと、この端末に保存されます。',addFav:'お気に入りに保存',removeFav:'お気に入りから削除',freshSei:'セイコーマート フレッシュ',freshSeven:'セブン-イレブン フレッシュ',price:'価格',freshNotice:'固定のバーコードがないフレッシュ商品です。写真と名前で確認してください。配合が変わる場合があるため、購入前にパッケージをご確認ください。',mapAlt:'桜のあるピンク色の北海道の地図',notFound:code=>`この商品はまだ登録されていません（バーコード：${code}）。ハラールではないという意味ではなく、まだ確認できていない商品です。番号を確認するか、商品名で検索するか、商品とバーコードの写真を送ってください。追加いたします。`,invalidBarcode:code=>`バーコード番号が正しくないようです（${code}）。すべての数字を確認してもう一度お試しいただくか、カメラで読み取ってください。`,sendProduct:'この商品の追加を依頼する',mailSubject:code=>`商品追加のお願い - バーコード ${code}`,mailBody:code=>`こんにちは。\n未登録の商品の追加をお願いします。\nバーコード：${code}\n商品名：\n店舗：\n商品とバーコードの写真を添付します。\nよろしくお願いいたします。`,loading:'商品を読み込んでいます…',loadError:'商品データを読み込めませんでした。接続を確認してもう一度お試しください。',retry:'もう一度試す',scanInvalid:'これはバーコード番号ではありません。カメラを商品のバーコードに向けてください。',scan:'カメラでバーコードを読み取る',scanTitle:'バーコード読み取り',scanHint:'判定が表示されるまで、カメラをバーコードに向けてください。',scanTips:'まだバーコードを読み取れていません。少し近づけるか離し、明るい場所で手ぶれしないように持ち、バーコード全体が枠の中に入るようにしてください。カメラを閉じて番号を手入力することもできます。',scanStarting:'カメラを起動しています…',scanDenied:'カメラの使用が許可されていません。ブラウザの設定でカメラを許可するか、バーコード番号を手入力してください。',scanError:'この端末ではカメラを起動できませんでした。バーコード番号を手入力できます。',close:'閉じる',
+   empty:'該当する商品がありません。別の言葉で検索するか、絞り込みを解除してください。',allProducts:'すべての商品',favorites:'お気に入り',favEmpty:'お気に入りはまだありません。商品のハートを押すと、この端末に保存されます。',addFav:'お気に入りに保存',removeFav:'お気に入りから削除',freshSei:'セイコーマート フレッシュ',freshSeven:'セブン-イレブン フレッシュ',price:'価格',freshNotice:'固定のバーコードがないフレッシュ商品です。写真と名前で確認してください。配合が変わる場合があるため、購入前にパッケージをご確認ください。',mapAlt:'桜のあるピンク色の北海道の地図',notFound:code=>`この商品はまだ登録されていません（バーコード：${code}）。ハラールではないという意味ではなく、まだ確認できていない商品です。番号を確認するか、商品名で検索するか、商品とバーコードの写真を送ってください。追加いたします。`,invalidBarcode:code=>`バーコード番号が正しくないようです（${code}）。すべての数字を確認してもう一度お試しいただくか、カメラで読み取ってください。`,sendProduct:'この商品の追加を依頼する',mailSubject:code=>`商品追加のお願い - バーコード ${code}`,mailBody:code=>`こんにちは。\n未登録の商品の追加をお願いします。\nバーコード：${code}\n商品名：\n店舗：\n商品とバーコードの写真を添付します。\nよろしくお願いいたします。`,loading:'商品を読み込んでいます…',loadError:'商品データを読み込めませんでした。接続を確認してもう一度お試しください。',retry:'もう一度試す',scanInvalid:'これはバーコード番号ではありません。カメラを商品のバーコードに向けてください。',scan:'カメラでバーコードを読み取る',scanTitle:'バーコード読み取り',scanHint:'判定が表示されるまで、カメラをバーコードに向けてください。',scanChecking:'番号を読み取りました。確認中です…少しそのまま持ってください。',scanTips:'まだバーコードを読み取れていません。少し近づけるか離し、明るい場所で手ぶれしないように持ち、バーコード全体が枠の中に入るようにしてください。カメラを閉じて番号を手入力することもできます。',scanStarting:'カメラを起動しています…',scanDenied:'カメラの使用が許可されていません。ブラウザの設定でカメラを許可するか、バーコード番号を手入力してください。',scanError:'この端末ではカメラを起動できませんでした。バーコード番号を手入力できます。',close:'閉じる',
    noImg:'写真なし',brand:'ブランド',category:'分類',store:'店舗',country:'国',barcode:'バーコード',reason:'判定理由',ingredients:'原材料',lastReviewed:'最終確認日',
    tabContact:'🌸 お問い合わせ',tabSupport:'💗 応援する',contactTitle:'🌸 お問い合わせ',contactText:'追加してほしい商品や、情報・ご意見がありましたら、メールでお知らせください。',contactBtn:'メールを送る',supportTitle:'💗 ハラール北海道を応援する',supportText:'このサイトはどなたでも無料で使えます。皆さまのご支援が、商品の追加とサイトの運営に役立ちます。',supportBtn:'PayPalで応援する',supportNote:'ありがとうございます。',
    footer:'北海道のムスリムのためのコミュニティデータベースです。判定は表示原材料に基づきます。配合が変わる場合があるため、購入前に必ずパッケージをご確認ください。'}
@@ -368,6 +368,7 @@ $('tabContact').onclick=()=>$('contact').scrollIntoView({behavior:'smooth'});
 $('tabSupport').onclick=()=>$('supportTitle').scrollIntoView({behavior:'smooth'});
 /* ---- Barcode camera scanning (native BarcodeDetector on Android/Chrome, ZXing fallback for iPhone Safari) ---- */
 let scanning=false,scanStream=null,scanTimer=null,scanTipTimer=null,scanGen=0,zxingPromise=null,scanCanvas=null;
+let scanPending=null,scanPendingCount=0,scanPendingSources=null,scanPendingAt=0;
 function loadZXing(){
   if(window.ZXing)return Promise.resolve();
   if(zxingPromise)return zxingPromise;
@@ -383,6 +384,7 @@ function loadZXing(){
 function stopScan(){
   scanGen++; /* invalidate any start still waiting on getUserMedia/ZXing */
   scanning=false;
+  scanPending=null;scanPendingCount=0;scanPendingSources=null;scanPendingAt=0;
   if(scanTimer){clearTimeout(scanTimer);scanTimer=null;}
   if(scanTipTimer){clearTimeout(scanTipTimer);scanTipTimer=null;}
   const v=$('scanVideo');
@@ -423,17 +425,28 @@ function visibleRect(video){
 }
 function guideCropRect(video){
   const vis=visibleRect(video);
-  return {x:vis.x+vis.w*0.02,y:vis.y+vis.h*0.26,w:vis.w*0.96,h:vis.h*0.48};
+  return {x:vis.x,y:vis.y+vis.h*0.20,w:vis.w,h:vis.h*0.60};
 }
-function drawRegion(video,rect,outW){
+function drawRegion(video,rect,outW,rotate){
   if(!scanCanvas)scanCanvas=document.createElement('canvas');
   const outH=Math.max(1,Math.round(rect.h*outW/rect.w));
-  if(scanCanvas.width!==outW)scanCanvas.width=outW;
-  if(scanCanvas.height!==outH)scanCanvas.height=outH;
+  const cw=rotate?outH:outW,ch=rotate?outW:outH;
+  if(scanCanvas.width!==cw)scanCanvas.width=cw;
+  if(scanCanvas.height!==ch)scanCanvas.height=ch;
   const ctx=scanCanvas.getContext('2d',{willReadFrequently:true});
+  ctx.setTransform(1,0,0,1,0,0);
   ctx.imageSmoothingEnabled=true;
   try{ctx.imageSmoothingQuality='high';}catch(e){}
-  ctx.drawImage(video,rect.x,rect.y,rect.w,rect.h,0,0,outW,outH);
+  if(rotate){
+    /* Barcode printed vertically on a bottle: turn the crop 90 degrees so
+       the bars run the way the 1D reader expects. */
+    ctx.translate(cw/2,ch/2);
+    ctx.rotate(Math.PI/2);
+    ctx.drawImage(video,rect.x,rect.y,rect.w,rect.h,-outW/2,-outH/2,outW,outH);
+  }else{
+    ctx.drawImage(video,rect.x,rect.y,rect.w,rect.h,0,0,outW,outH);
+  }
+  ctx.setTransform(1,0,0,1,0,0);
   return scanCanvas;
 }
 function lookupBarcode(code){
@@ -446,10 +459,31 @@ function lookupBarcode(code){
   showBarcodeResult(candidate,true);
   window.scrollTo({top:0,behavior:'smooth'});
 }
-function onScanResult(code){
+function onScanResult(code,source){
   if(!scanning)return false;
   const candidate=barcodeCandidate(code);
   if(!candidate){$('scanStatus').textContent=t().scanInvalid;armScanTips(6000);return false;}
+  /* A single frame can misread part of a long barcode as a shorter code
+     (a real EAN-13 on a bottle once read as a wrong 8-digit number).
+     Reject bad checksums outright, except the two registered products
+     whose stored barcodes fail checksum, and require the same number to
+     be read repeatedly before accepting: twice normally, three times
+     from at least two different views for 8-digit codes. */
+  if(!checksumValid(candidate)&&!findBarcode(candidate))return false;
+  const now=Date.now();
+  if(candidate!==scanPending||now-scanPendingAt>4000){
+    scanPending=candidate;scanPendingCount=0;scanPendingSources=new Set();
+  }
+  scanPendingAt=now;
+  scanPendingCount++;
+  scanPendingSources.add(source||'scan');
+  const needed=candidate.length===8?3:2;
+  const viewsOk=candidate.length!==8||scanPendingSources.size>=2;
+  if(scanPendingCount<needed||!viewsOk){
+    $('scanStatus').textContent=t().scanChecking;
+    armScanTips(6000);
+    return false;
+  }
   closeScan();
   if(navigator.vibrate)navigator.vibrate(120);
   lookupBarcode(candidate);
@@ -469,7 +503,7 @@ async function startNativeScan(video,gen){
     if(!scanning||gen!==scanGen)return;
     try{
       const codes=await detector.detect(video);
-      if(codes&&codes.length&&onScanResult(codes[0].rawValue))return;
+      if(codes&&codes.length&&onScanResult(codes[0].rawValue,'native'))return;
     }catch(e){}
     if(scanning&&gen===scanGen)scanTimer=setTimeout(tick,100);
   };
@@ -493,23 +527,30 @@ async function startZXingScan(video,gen){
     if(!scanning||gen!==scanGen)return;
     const started=Date.now();
     if(video.readyState>=2&&video.videoWidth){
-      /* Mostly the upscaled guide-frame crop; every 3rd try harder on the crop,
-         every 4th the full frame in case the code sits outside the guide. */
-      const mode=attempt%4;
+      /* Rotate through views so a confirming read comes from more than the
+         one crop that might be clipping the code: guide crop, the visible
+         frame turned 90 degrees for vertical bottle barcodes, guide crop
+         again, a TRY_HARDER crop, then the full frame. */
+      const mode=attempt%5;
       attempt++;
       try{
-        let canvas,reader;
-        if(mode===3){
+        let canvas,reader,view;
+        if(mode===4){
           canvas=drawRegion(video,{x:0,y:0,w:video.videoWidth,h:video.videoHeight},1280);
-          reader=fastReader;
+          reader=fastReader;view='full';
+        }else if(mode===1){
+          /* Full visible height, not just the guide band: a vertical bottle
+             barcode needs its quiet zones at both ends to decode. */
+          canvas=drawRegion(video,visibleRect(video),960,true);
+          reader=fastReader;view='rotated';
         }else{
           canvas=drawRegion(video,guideCropRect(video),1280);
-          reader=(mode===2)?hardReader:fastReader;
+          reader=(mode===3)?hardReader:fastReader;view=(mode===3)?'hard':'crop';
         }
         const source=new ZXing.HTMLCanvasElementLuminanceSource(canvas,true);
         const bitmap=new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(source));
         const result=reader.decode(bitmap);
-        if(result&&onScanResult(result.getText()))return;
+        if(result&&onScanResult(result.getText(),view))return;
       }catch(e){/* NotFound on most frames: keep scanning */}
     }
     if(scanning&&gen===scanGen){
