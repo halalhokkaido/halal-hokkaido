@@ -508,6 +508,11 @@ function doSearch(opts){
     if(view==='fav'&&!isFav(p))return false;
     return matchesFilters(p)&&matchesQuery(p,specialCategory);
   });
+  /* Newest first: most recently reviewed/added products at the top.
+     products.json is in addition order (oldest first), so within the
+     same last_reviewed date the later entry is the newer one. */
+  const poolOrder=new Map(pool.map((p,i)=>[p,i]));
+  filtered.sort((a,b)=>String(b.last_reviewed||'').localeCompare(String(a.last_reviewed||''))||poolOrder.get(b)-poolOrder.get(a));
   shown=keepShown?Math.max(60,prevShown):60;render();
 }
 function render(){
